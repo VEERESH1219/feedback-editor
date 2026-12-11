@@ -70,6 +70,11 @@ where you are in that flow as you go.
 ## Formatting rules
 
 - `**bold**` → `*bold*` — only matched pairs on the same line are converted.
+- `# Heading`, `## Heading`, `### Heading` (through `######`) → `*Heading*` —
+  WhatsApp has no heading levels, so the `#` markers are stripped and the
+  heading text becomes bold instead. Requires a space after the hashes (true
+  ATX syntax), so things like `#1 priority` or `C# programming` are never
+  mistaken for headings.
 - A lone/unmatched `**` (no closing pair) is left exactly as typed — it is
   never guessed into bold formatting.
 - Ordinary single asterisks (e.g. `2 * 3 = 6`) are left untouched.

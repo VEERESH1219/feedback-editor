@@ -29,6 +29,20 @@ Project: **Resilient Claims Summariser**
 The project provides a useful starting point, and the structure is clean. A few areas like **error handling** and **test coverage** need attention before the next review. Keep up the good work! 🎉`;
 
   /**
+   * Strips ATX heading markers (# through ######) and promotes the heading
+   * text to bold instead, since WhatsApp has no heading levels of its own.
+   * Requires a space after the hashes (true ATX syntax) so "#1 priority" or
+   * "C# programming" are never mistaken for headings. Any asterisks already
+   * inside the heading text are stripped first so wrapping it in ** can't
+   * produce nested/mismatched markers.
+   */
+  function convertHeadingsToBold(text) {
+    return text.replace(/^#{1,6}[ \t]+(.+?)[ \t]*#*$/gm, (match, headingText) => {
+      return '**' + headingText.replace(/\*+/g, '') + '**';
+    });
+  }
+
+  /**
    * Converts ChatGPT-style Markdown bold (**text**) into WhatsApp-style
    * bold (*text*).
    *
@@ -38,7 +52,8 @@ The project provides a useful starting point, and the structure is clean. A few 
    * it is left untouched exactly as the source wrote it.
    */
   function convertMarkdownBoldToWhatsApp(text) {
-    return text.replace(/\*\*(.+?)\*\*/g, '*$1*');
+    const withHeadingsBolded = convertHeadingsToBold(text);
+    return withHeadingsBolded.replace(/\*\*(.+?)\*\*/g, '*$1*');
   }
 
   function formatCharCount(count) {
