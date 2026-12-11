@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bold for WhatsApp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#input-area">Skip to editor</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <p class="topbar__mark">Bold <em>for WhatsApp</em></p>
+      <p class="topbar__tagline">Paste ChatGPT feedback. Get WhatsApp-ready bold text.</p>
+    </div>
+  </header>
+
+  <div class="steps-bar">
+    <div class="steps" id="steps">
+      <span class="step is-active" data-step="1"><span class="step__dot">1</span>Paste</span>
+      <span class="steps__sep" aria-hidden="true">&rarr;</span>
+      <span class="step" data-step="2"><span class="step__dot">2</span>Check preview</span>
+      <span class="steps__sep" aria-hidden="true">&rarr;</span>
+      <span class="step" data-step="3"><span class="step__dot">3</span>Copy</span>
+    </div>
+  </div>
+
+  <main class="workspace">
+
+    <section class="pane pane--paste" aria-labelledby="paste-label">
+      <div class="pane__head">
+        <h2 id="paste-label" class="pane__title">Paste</h2>
+        <div class="pane__actions">
+          <button id="input-expand-btn" class="icon-btn" type="button" aria-expanded="false" aria-controls="input-area" title="Enlarge the editor">
+            <span aria-hidden="true">⤢</span>
+            <span class="sr-only">Enlarge</span>
+          </button>
+          <button id="sample-btn" class="link-btn" type="button">Try sample</button>
+          <button id="clear-btn" class="link-btn" type="button">Clear</button>
+        </div>
+      </div>
+      <textarea
+        id="input-area"
+        class="field field--paper"
+        placeholder="Sir, **Micro Project Feedback**&#10;Project: **Resilient Claims Summariser**&#10;&#10;**1. Overall Observation**&#10;The project provides a useful starting point."
+        spellcheck="false"
+      ></textarea>
+      <p class="pane__meta">
+        <span id="input-count">0 characters</span>
+        <span class="pane__hint-static">Updates as you type</span>
+      </p>
+    </section>
+
+    <section class="pane pane--preview" aria-labelledby="preview-label">
+      <div class="pane__head">
+        <h2 id="preview-label" class="pane__title">Preview <span class="pane__hint">— read-only, how it'll look</span></h2>
+        <button id="preview-expand-btn" class="icon-btn" type="button" aria-expanded="false" aria-controls="wallpaper" title="Enlarge the preview">
+          <span aria-hidden="true">⤢</span>
+          <span class="sr-only">Enlarge</span>
+        </button>
+      </div>
+
+      <div class="wallpaper" id="wallpaper">
+        <div class="bubble bubble--empty" id="bubble">
+          <p class="bubble__text" id="bubble-text">Your formatted message will appear here.</p>
+          <span class="bubble__time" id="bubble-time" hidden></span>
+        </div>
+      </div>
+
+      <div class="plain-head">
+        <h3 class="pane__subtitle">Plain text <span class="pane__hint">— this is what gets copied</span></h3>
+        <div class="plain-actions">
+          <button id="output-expand-btn" class="icon-btn" type="button" aria-expanded="false" aria-controls="output-area" title="Enlarge the editor">
+            <span aria-hidden="true">⤢</span>
+            <span class="sr-only">Enlarge</span>
+          </button>
+          <button id="bold-btn" class="icon-btn" type="button" title="Bold the selection (Ctrl+B / Cmd+B)">
+            <span aria-hidden="true">B</span>
+            <span class="sr-only">Bold selection</span>
+          </button>
+          <button id="copy-btn" class="primary-btn" type="button">Copy for WhatsApp</button>
+        </div>
+      </div>
+      <textarea
+        id="output-area"
+        class="field field--mono"
+        placeholder="Converted text you can fine-tune and copy will appear here."
+        spellcheck="false"
+      ></textarea>
+      <p class="pane__meta">
+        <span id="output-count">0 characters</span>
+        <span id="copy-status" class="copy-status" role="status" aria-live="polite">Select text, then tap B to bold it</span>
+      </p>
+      <p class="pane__tip">Tip: you can edit the plain text — the preview above updates to match.</p>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
