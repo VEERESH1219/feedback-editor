@@ -6,6 +6,9 @@
 <title>Bold for WhatsApp</title>
 <meta name="description" content="Paste ChatGPT feedback or type your message, format it with bold, italic, strikethrough and monospace, preview it like a WhatsApp chat, and copy it ready to send.">
 <meta name="theme-color" content="#0e2420">
+<meta property="og:title" content="Bold for WhatsApp">
+<meta property="og:description" content="Format messages with bold, italic, strikethrough and monospace, preview them like a WhatsApp chat, and copy them ready to send.">
+<meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2300a884'/><g stroke='white' stroke-width='3' stroke-linecap='round'><line x1='16' y1='7' x2='16' y2='25'/><line x1='23.8' y1='11.5' x2='8.2' y2='20.5'/><line x1='8.2' y1='11.5' x2='23.8' y2='20.5'/></g></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,6 +47,8 @@
 }
 
 * { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
 
 html, body { margin: 0; }
 
@@ -201,8 +206,8 @@ button, select, input, textarea { font: inherit; color: inherit; }
   padding: 0.45rem 0.5rem;
   border-bottom: 1px solid var(--line-soft);
   background: var(--surface-2);
-  overflow-x: auto;
-  scrollbar-width: thin;
+  flex-wrap: wrap;
+  row-gap: 0.3rem;
   flex-shrink: 0;
 }
 
@@ -322,6 +327,9 @@ button, select, input, textarea { font: inherit; color: inherit; }
   overflow-x: auto;
   scrollbar-width: none;
   margin-bottom: 0.5rem;
+  padding-right: 1.5rem;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
 }
 .tabs::-webkit-scrollbar { display: none; }
 
@@ -469,8 +477,14 @@ kbd {
   min-height: 2rem;
 }
 
-.statusbar__counts { font-variant-numeric: tabular-nums; }
-.statusbar__save { transition: opacity 0.3s ease; }
+.statusbar__counts {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.statusbar__save { white-space: nowrap; flex-shrink: 0; }
 
 /* ---------- Buttons ---------- */
 .link-btn {
@@ -752,10 +766,12 @@ kbd {
 @media (max-width: 1080px) {
   .tb-btn__label { display: none; }
   .topbar__tagline { display: none; }
+  /* Keep the footer on one line: show the hint only for copy results */
+  .copy-status:not(.is-ok):not(.is-error) { visibility: hidden; }
 }
 
 /* ---------- Mobile: one panel at a time ---------- */
-@media (max-width: 820px) {
+@media (max-width: 820px), (max-height: 520px) and (max-width: 1024px) {
   :root { --topbar-h: 50px; --viewbar-h: 54px; }
 
   .topbar__inner { padding: 0 1rem; }
@@ -803,18 +819,45 @@ kbd {
   .workspace {
     grid-template-columns: minmax(0, 1fr);
     padding: 0.75rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
-    height: max(480px, calc(100dvh - var(--topbar-h) - var(--viewbar-h) - 2px));
+    height: max(260px, calc(100dvh - var(--topbar-h) - var(--viewbar-h) - 2px));
     gap: 0;
   }
 
   .workspace[data-view="edit"] .pane--preview,
   .workspace[data-view="preview"] .pane--editor { display: none; }
 
-  .pane__head { margin-bottom: 0.45rem; }
-  .sync-switch { display: none; }
-  .preview-foot .primary-btn { display: none; }
+  .pane__head { margin-bottom: 0.45rem; min-height: 0; }
+  .pane--editor .pane__head { justify-content: flex-end; }
+  /* The Edit / Preview tabs already name the panels */
+  .pane--editor .pane__title {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0, 0, 0, 0); white-space: nowrap;
+  }
+  .pane--preview .pane__head { display: none; }
+  .preview-foot { display: none; }
+  .chat-head { padding: 0.45rem 0.75rem; }
+
+  .toolbar { gap: 0.3rem 0.5rem; padding: 0.4rem; }
+  .toolbar__sep { display: none; }
+  .tb-btn { min-width: 2.5rem; height: 2.5rem; }
+  .editor { padding: 0.85rem 0.9rem; }
+  .wallpaper { padding: 0.85rem 0.9rem 0.85rem 0.75rem; }
+  .bubble { max-width: 94%; }
   .editor { font-size: 16px; } /* prevents iOS zoom on focus */
   .char-grid { max-height: 7.5rem; }
+}
+
+@media (max-width: 400px) {
+  .statusbar__save { display: none; }
+  .tb-btn { min-width: 2.25rem; height: 2.4rem; padding: 0 0.3rem; }
+  .toolbar { gap: 0.3rem 0.4rem; }
+  .segmented button { padding: 0.4rem 0.85rem; }
+  .viewbar { padding: 0 0.75rem; }
+}
+
+/* Keyboard shortcuts are irrelevant on touch-only devices */
+@media (hover: none) and (pointer: coarse) {
+  [data-panel="shortcuts"] { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -950,7 +993,7 @@ kbd {
 
         <div class="statusbar">
           <span class="statusbar__counts" id="counts" aria-live="polite">0 characters · 0 words</span>
-          <span class="statusbar__save" id="save-status"></span>
+          <span class="statusbar__save" id="save-status" title="Your draft is kept only in this browser"></span>
         </div>
       </div>
     </section>
@@ -985,7 +1028,7 @@ kbd {
         </div>
 
         <div class="preview-foot">
-          <span class="copy-status" id="copy-status" role="status" aria-live="polite">Copies with WhatsApp formatting (*bold*, _italic_…)</span>
+          <span class="copy-status" id="copy-status" role="status" aria-live="polite">Copies with WhatsApp formatting</span>
           <button type="button" class="primary-btn copy-btn" data-copy>
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
             <span class="copy-btn__label">Copy for WhatsApp</span>
@@ -1421,7 +1464,7 @@ The project provides a useful starting point, and the structure is _clean_. A fe
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
       if (!ed.value) { store.remove(STORE.draft); saveStatus.textContent = ''; return; }
-      saveStatus.textContent = store.set(STORE.draft, ed.value) ? 'Draft saved in this browser' : '';
+      saveStatus.textContent = store.set(STORE.draft, ed.value) ? 'Draft saved' : '';
     }, 400);
   }
 
@@ -1508,7 +1551,8 @@ The project provides a useful starting point, and the structure is _clean_. A fe
     return b.start + within * (b.end - b.start + 1);
   }
 
-  function isMobileView() { return window.matchMedia('(max-width: 820px)').matches; }
+  const MOBILE_QUERY = window.matchMedia('(max-width: 820px), (max-height: 520px) and (max-width: 1024px)');
+  function isMobileView() { return MOBILE_QUERY.matches; }
 
   function setScroll(target, el, value) {
     const v = Math.round(value);
@@ -1998,7 +2042,7 @@ The project provides a useful starting point, and the structure is _clean_. A fe
   const draft = store.get(STORE.draft, '');
   if (draft) {
     ed.value = draft;
-    saveStatus.textContent = 'Draft restored from this browser';
+    saveStatus.textContent = 'Draft restored';
   }
   setLanguage(store.get(STORE.lang, 'en'), { persist: false });
   recordHistory(null);
