@@ -1,99 +1,90 @@
-# WhatsApp Bold Formatter
+# Bold for WhatsApp
 
-A small, fully working web app with one job: turn ChatGPT-style Markdown bold
-(`**text**`) into WhatsApp-style bold (`*text*`), so you can paste feedback
-straight into a WhatsApp chat.
+A small, static web app for writing WhatsApp-ready messages. Paste ChatGPT
+feedback (or type your own), format it, check a live WhatsApp-style preview,
+and copy it with the right WhatsApp formatting markers.
 
-Built with plain HTML, CSS, and vanilla JavaScript — no frameworks, no
-backend, no database, no login, no paid APIs.
+Everything lives in a single `index.html` (HTML, CSS and vanilla JavaScript).
+No frameworks, no build step, no backend, no database, no login.
 
-The right-hand side shows an actual chat-bubble **live preview** (real bold
-rendering, not just asterisks) alongside the editable plain text you'll copy.
-A step indicator up top tracks your progress through Paste → Preview → Copy.
+## Features
 
-## Project structure
+- **Paste & Edit + Live Preview** — a two-panel layout. The preview renders
+  bold, italic, strikethrough, monospace, inline code, lists, quotes and links
+  the way WhatsApp shows them, and updates as you type.
+- **Markdown conversion on paste** — `**bold**`, `***bold italic***`,
+  `~~strike~~`, `# headings`, `[links](https://…)` and fenced code blocks are
+  converted to WhatsApp syntax automatically.
+- **Formatting toolbar** — Bold, Italic, Strikethrough, Monospace, Bulleted
+  list, Numbered list and Quote. Works on the selection (or the word under the
+  cursor), toggles off when already applied, and keeps your selection.
+- **Synchronized scrolling** — editor and preview scroll together, matched
+  line by line (can be switched off).
+- **Symbols panel** — common, currency, math, arrows, bullets, decorative and
+  emoji characters, plus recently used ones, inserted at the cursor.
+- **Language support** — English, Telugu, Hindi, Tamil, Kannada, Malayalam,
+  Bengali, Marathi, Gujarati, Punjabi and Urdu, each with an on-screen
+  character keyboard and a matching Noto font. Any Unicode text works.
+- **Undo / Redo**, **character, word and line counters**, **Clear with
+  confirmation** (and undo), **Try sample**, and **draft autosave** in the
+  browser (`localStorage`).
+- **Copy for WhatsApp** with clear success / error feedback and a fallback for
+  browsers without the Clipboard API.
+- **Responsive** — side by side on desktop and tablet; on phones (and
+  landscape phones) an Edit / Preview switch with an always-visible Copy
+  button.
 
-```
-feedback-editor/
-├── index.html   # Page structure: input editor, output editor, buttons
-├── style.css    # WhatsApp-inspired green theme, responsive layout
-├── script.js    # Conversion logic, Bold control, Copy, Clear
-└── README.md    # This file
-```
+## Keyboard shortcuts
 
-## How to run it locally
+| Action            | Windows / Linux     | macOS      |
+| ----------------- | ------------------- | ---------- |
+| Bold              | Ctrl+B              | ⌘B         |
+| Italic            | Ctrl+I              | ⌘I         |
+| Strikethrough     | Ctrl+Shift+X        | ⌘⇧X        |
+| Monospace         | Ctrl+E              | ⌘E         |
+| Bulleted list     | Ctrl+Shift+8        | ⌘⇧8        |
+| Numbered list     | Ctrl+Shift+7        | ⌘⇧7        |
+| Quote             | Ctrl+Shift+9        | ⌘⇧9        |
+| Undo / Redo       | Ctrl+Z / Ctrl+Y     | ⌘Z / ⌘⇧Z   |
+| Copy for WhatsApp | Ctrl+Enter          | ⌘Enter     |
+| Close panel       | Esc                 | Esc        |
 
-No build step and no install required.
+## WhatsApp formatting
 
-**Option A — just open the file**
-Double-click `index.html`, or open it from your browser with `File > Open`.
+| Style         | Syntax            |
+| ------------- | ----------------- |
+| Bold          | `*text*`          |
+| Italic        | `_text_`          |
+| Strikethrough | `~text~`          |
+| Monospace     | ` ```text``` `    |
+| Inline code   | `` `text` ``      |
+| Bulleted list | `- item`          |
+| Numbered list | `1. item`         |
+| Quote         | `> text`          |
 
-**Option B — serve it locally (recommended for consistent clipboard behavior)**
-From this folder, run any static server, for example:
+Markers only count at word boundaries (as in WhatsApp), so `snake_case` or
+`2*3*4` stay plain. A lone, unmatched `**` is left exactly as typed, and
+`#1 priority` or `C# code` are never mistaken for headings.
+
+## Run locally
+
+Open `index.html` directly, or serve the folder (recommended for reliable
+clipboard access):
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Then visit `http://localhost:8080` in your browser.
+Then visit <http://localhost:8080>.
 
-> Some browsers restrict `navigator.clipboard` on plain `file://` pages. The
-> app includes a fallback that still copies the text via text selection in
-> that case, but serving it over `http://localhost` is the most reliable.
+Fonts (Inter, Space Grotesk and the Noto script fonts) load from Google
+Fonts; offline, the page falls back to system fonts.
 
-> The headings and buttons use Space Grotesk and Inter from Google Fonts,
-> loaded over the network. If you're offline, the page falls back to your
-> system font automatically — nothing breaks either way.
-
-## How to use it
-
-1. Paste your ChatGPT feedback into the **Paste** editor on the left (or
-   click **Try sample** to load a demo message first).
-2. The **Preview** bubble on the right updates automatically, rendering every
-   matched `**bold**` phrase as real bold text — exactly how it will look in
-   WhatsApp.
-3. Below the bubble, the **plain text** box holds the same message with
-   WhatsApp's `*bold*` markers — this is what actually gets copied.
-4. To bold (or unbold) something manually, select text in the plain text box
-   and click the **B** button, or press **Ctrl+B** (**Cmd+B** on Mac).
-5. Click the **⤢** button on the Paste box, Preview, or Plain text box to
-   enlarge it for easier reading/editing of long messages; click it again
-   (now **⤡**) to shrink it back.
-6. Click **Copy for WhatsApp** to copy the final plain text, asterisks and
-   all, ready to paste into a WhatsApp chat. A toast and a brief "Copied ✓"
-   confirm it worked.
-7. Click **Clear** to empty both editors and start over.
-
-A step indicator under the header (Paste → Check preview → Copy) tracks
-where you are in that flow as you go.
-
-## Formatting rules
-
-- `**bold**` → `*bold*` — only matched pairs on the same line are converted.
-- `# Heading`, `## Heading`, `### Heading` (through `######`) → `*Heading*` —
-  WhatsApp has no heading levels, so the `#` markers are stripped and the
-  heading text becomes bold instead. Requires a space after the hashes (true
-  ATX syntax), so things like `#1 priority` or `C# programming` are never
-  mistaken for headings.
-- A lone/unmatched `**` (no closing pair) is left exactly as typed — it is
-  never guessed into bold formatting.
-- Ordinary single asterisks (e.g. `2 * 3 = 6`) are left untouched.
-- Paragraphs, blank lines, line breaks, punctuation, and emojis are all
-  preserved exactly.
-- Applying Bold to text that's already bold removes the markers instead of
-  doubling them up — so you can never end up with `**word**`-style duplicate
-  asterisks.
-
-## Quick test
-
-Paste this into the input editor:
+## Project structure
 
 ```
-Sir, **Micro Project Feedback**
-```
-
-Expected result in the output editor:
-
-```
-Sir, *Micro Project Feedback*
+feedback-editor/
+├── index.html   # The whole app: markup, styles and script
+├── CNAME        # Custom domain for GitHub Pages
+└── README.md
 ```
