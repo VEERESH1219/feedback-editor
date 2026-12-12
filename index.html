@@ -2,108 +2,2011 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Bold for WhatsApp</title>
+<meta name="description" content="Paste ChatGPT feedback or type your message, format it with bold, italic, strikethrough and monospace, preview it like a WhatsApp chat, and copy it ready to send.">
+<meta name="theme-color" content="#0e2420">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2300a884'/><g stroke='white' stroke-width='3' stroke-linecap='round'><line x1='16' y1='7' x2='16' y2='25'/><line x1='23.8' y1='11.5' x2='8.2' y2='20.5'/><line x1='8.2' y1='11.5' x2='23.8' y2='20.5'/></g></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0e2420;
+  --ink-soft: #4b5b55;
+  --ink-faint: #7d8b84;
+  --paper: #f3f6f4;
+  --surface: #ffffff;
+  --surface-2: #f7f9f8;
+  --line: #d8e0db;
+  --line-soft: #e6ece8;
+  --wallpaper: #efe7dc;
+  --bubble: #d9fdd3;
+  --bubble-text: #111b21;
+  --accent: #00a884;
+  --accent-strong: #028a6e;
+  --accent-tint: #e8f7f2;
+  --danger: #c0392b;
+  --danger-tint: #fdecea;
+  --topbar-bg: #0e2420;
+  --topbar-text: #ffffff;
+  --topbar-text-soft: #a9beb7;
+  --topbar-mark-accent: #bfe9de;
+  --chat-head: #f0f2f5;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --topbar-h: 56px;
+  --viewbar-h: 0px;
+  --script-font: "Noto Sans";
+  --font-display: "Space Grotesk", "Century Gothic", "Avenir Next", sans-serif;
+  --font-body: "Inter", var(--script-font), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Nirmala UI", "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+button, select, input, textarea { font: inherit; color: inherit; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.15s ease;
+  z-index: 30;
+}
+.skip-link:focus { top: 0.5rem; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  height: var(--topbar-h);
+  background: var(--topbar-bg);
+  border-bottom: 2px solid var(--accent);
+}
+
+.topbar__inner {
+  max-width: 1280px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.topbar__mark {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--topbar-text);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.topbar__mark em {
+  font-style: normal;
+  color: var(--topbar-mark-accent);
+  font-weight: 500;
+}
+
+.topbar__tagline {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--topbar-text-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/* ---------- Mobile view switcher ---------- */
+.viewbar { display: none; }
+
+/* ---------- Workspace ---------- */
+.workspace {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 1.5rem;
+  height: max(600px, calc(100dvh - var(--topbar-h) - 2px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.pane__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.1rem;
+  margin-bottom: 0.6rem;
+}
+
+.pane__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.pane__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(14, 36, 32, 0.04);
+}
+
+.editor-card:focus-within { border-color: var(--accent); }
+
+/* ---------- Toolbar ---------- */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--surface-2);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  flex-shrink: 0;
+}
+
+.toolbar__group {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  flex-shrink: 0;
+}
+
+.toolbar__sep {
+  width: 1px;
+  height: 1.4rem;
+  background: var(--line);
+  margin: 0 0.3rem;
+  flex-shrink: 0;
+}
+
+.toolbar__spacer { flex: 1; min-width: 0.25rem; }
+
+.tb-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  min-width: 2.1rem;
+  height: 2.1rem;
+  padding: 0 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.95rem;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.tb-btn:hover:not(:disabled) { background: var(--accent-tint); border-color: var(--line); }
+.tb-btn:active:not(:disabled) { transform: translateY(1px); }
+.tb-btn:disabled { opacity: 0.35; cursor: default; }
+.tb-btn[aria-expanded="true"] {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.tb-btn svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tb-btn__label { font-size: 0.82rem; font-weight: 500; }
+
+.glyph-b { font-weight: 800; font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; }
+.glyph-i { font-style: italic; font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; }
+.glyph-s { text-decoration: line-through; font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; }
+.glyph-m { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; }
+.glyph-sym { font-family: Georgia, serif; font-size: 1.05rem; }
+.glyph-lang { font-size: 1rem; font-weight: 600; }
+
+/* ---------- Panels (symbols / language / shortcuts) ---------- */
+.panel {
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--surface);
+  padding: 0.6rem 0.75rem 0.7rem;
+  flex-shrink: 0;
+}
+
+.panel[hidden] { display: none; }
+
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.panel__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.panel__close {
+  appearance: none;
+  border: none;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--radius-sm);
+}
+.panel__close:hover { background: var(--accent-tint); color: var(--ink); }
+
+.panel__note {
+  margin: 0.45rem 0 0;
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+}
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 0.5rem;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tab:hover { border-color: var(--accent); color: var(--ink); }
+.tab[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.char-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2.25rem, 1fr));
+  gap: 0.25rem;
+  max-height: 9.5rem;
+  overflow-y: auto;
+  padding: 1px;
+}
+
+.char-grid__label {
+  grid-column: 1 / -1;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+  margin-top: 0.25rem;
+}
+
+.char-btn {
+  appearance: none;
+  border: 1px solid var(--line-soft);
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  height: 2.25rem;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+.char-btn:hover { border-color: var(--accent); background: var(--accent-tint); }
+.char-btn:active { transform: scale(0.95); }
+
+.char-grid__empty {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  padding: 0.5rem 0;
+}
+
+.lang-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.lang-row label { font-size: 0.8rem; color: var(--ink-soft); }
+
+.select {
+  appearance: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%234b5b55' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 0.6rem center / 0.65rem;
+  padding: 0.35rem 1.9rem 0.35rem 0.6rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.select:focus { border-color: var(--accent); outline: none; }
+
+.shortcut-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.3rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.82rem;
+}
+
+.shortcut-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.2rem 0;
+  border-bottom: 1px dashed var(--line-soft);
+}
+
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0.05rem 0.35rem;
+  white-space: nowrap;
+}
+
+/* ---------- Editor ---------- */
+.editor {
+  flex: 1;
+  min-height: 160px;
+  width: 100%;
+  resize: none;
+  border: none;
+  padding: 1rem 1.1rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  background: var(--surface);
+  color: var(--ink);
+  overflow-y: auto;
+  tab-size: 4;
+}
+.editor:focus { outline: none; }
+.editor::placeholder { color: var(--ink-faint); }
+
+.statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.9rem;
+  border-top: 1px solid var(--line-soft);
+  background: var(--surface-2);
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+  flex-shrink: 0;
+  min-height: 2rem;
+}
+
+.statusbar__counts { font-variant-numeric: tabular-nums; }
+.statusbar__save { transition: opacity 0.3s ease; }
+
+/* ---------- Buttons ---------- */
+.link-btn {
+  appearance: none;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.link-btn:hover:not(:disabled) { color: var(--ink); background: var(--surface); border-color: var(--line); }
+.link-btn:disabled { opacity: 0.4; cursor: default; }
+
+.link-btn--danger { color: var(--danger); }
+.link-btn--danger:hover:not(:disabled) { color: var(--danger); background: var(--danger-tint); border-color: #f2c4be; }
+
+.confirm {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+.confirm[hidden] { display: none; }
+
+.danger-btn {
+  appearance: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.75rem;
+  background: var(--danger);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.danger-btn:hover { background: #a93226; }
+
+.primary-btn {
+  appearance: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 1.05rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.88rem;
+  background: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+.primary-btn:hover:not(:disabled) { background: var(--accent-strong); }
+.primary-btn:active:not(:disabled) { transform: translateY(1px); }
+.primary-btn:disabled { opacity: 0.5; cursor: default; }
+.primary-btn.is-done { background: var(--accent-strong); }
+.primary-btn svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  user-select: none;
+}
+
+.switch input {
+  appearance: none;
+  width: 2rem;
+  height: 1.15rem;
+  border-radius: 999px;
+  background: var(--line);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  margin: 0;
+}
+.switch input::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(1.15rem - 4px);
+  height: calc(1.15rem - 4px);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s ease;
+}
+.switch input:checked { background: var(--accent); }
+.switch input:checked::after { transform: translateX(0.85rem); }
+
+/* ---------- Preview ---------- */
+.chat-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.9rem;
+  background: var(--chat-head);
+  border-bottom: 1px solid var(--line-soft);
+  flex-shrink: 0;
+}
+
+.chat-head__avatar {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.chat-head__name { margin: 0; font-size: 0.88rem; font-weight: 600; }
+.chat-head__sub { margin: 0; font-size: 0.72rem; color: var(--ink-faint); }
+
+.wallpaper {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow-y: auto;
+  padding: 1rem 1.1rem;
+  background-color: var(--wallpaper);
+  background-image: radial-gradient(rgba(14, 36, 32, 0.05) 1px, transparent 1px);
+  background-size: 18px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.bubble {
+  max-width: min(92%, 640px);
+  background: var(--bubble);
+  color: var(--bubble-text);
+  padding: 0.45rem 0.65rem 0.4rem;
+  border-radius: 10px 2px 10px 10px;
+  position: relative;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+}
+
+.bubble::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -7px;
+  border-width: 0 0 9px 8px;
+  border-style: solid;
+  border-color: transparent transparent transparent var(--bubble);
+}
+
+.bubble--empty {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1.5px dashed #c9bfae;
+  color: var(--ink-faint);
+  font-style: italic;
+  padding: 0.75rem 0.9rem;
+  box-shadow: none;
+  align-self: center;
+  margin-top: auto;
+  margin-bottom: auto;
+  text-align: center;
+}
+.bubble--empty::before { display: none; }
+
+.bubble__text {
+  overflow-wrap: anywhere;
+  font-family: var(--font-body);
+}
+
+.ln { min-height: 1.5em; white-space: pre-wrap; }
+.ln strong { font-weight: 700; }
+.ln em { font-style: italic; }
+.ln s { text-decoration: line-through; }
+.ln .mono { font-family: var(--font-mono); font-size: 0.88em; white-space: pre-wrap; }
+.ln .code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: rgba(11, 20, 26, 0.07);
+  border-radius: 4px;
+  padding: 0.05em 0.3em;
+}
+.ln .link { color: #027eb5; text-decoration: underline; text-underline-offset: 2px; }
+
+.ln--li {
+  display: flex;
+  gap: 0.45rem;
+  padding-left: 0.2rem;
+}
+.ln--li .li-mark { flex-shrink: 0; min-width: 0.8em; text-align: right; }
+.ln--li .li-body { min-width: 0; }
+
+.ln--quote {
+  border-left: 3px solid rgba(11, 20, 26, 0.25);
+  padding-left: 0.6rem;
+  color: rgba(17, 27, 33, 0.78);
+}
+
+.bubble__meta {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.2rem;
+  margin-top: 0.15rem;
+  font-size: 0.68rem;
+  color: rgba(17, 27, 33, 0.55);
+  line-height: 1;
+}
+.bubble__meta svg { width: 1rem; height: 0.7rem; fill: none; stroke: #53bdeb; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.preview-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem 0.55rem 0.9rem;
+  border-top: 1px solid var(--line-soft);
+  background: var(--surface-2);
+  flex-shrink: 0;
+}
+
+.copy-status {
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+  min-width: 0;
+}
+.copy-status.is-ok { color: var(--accent-strong); font-weight: 600; }
+.copy-status.is-error { color: var(--danger); font-weight: 600; }
+
+/* Hidden element used to measure line positions inside the editor */
+.mirror {
+  position: absolute;
+  top: 0;
+  left: -99999px;
+  visibility: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+  border: 0;
+  height: auto;
+  pointer-events: none;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 10px);
+  background: #0e2420;
+  color: #ffffff;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 40;
+  max-width: calc(100vw - 2rem);
+  text-align: center;
+}
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+.toast.is-error { background: var(--danger); }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1080px) {
+  .tb-btn__label { display: none; }
+  .topbar__tagline { display: none; }
+}
+
+/* ---------- Mobile: one panel at a time ---------- */
+@media (max-width: 820px) {
+  :root { --topbar-h: 50px; --viewbar-h: 54px; }
+
+  .topbar__inner { padding: 0 1rem; }
+
+  .viewbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    height: var(--viewbar-h);
+    padding: 0 1rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 15;
+  }
+
+  .segmented {
+    display: inline-flex;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px;
+  }
+
+  .segmented button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+
+  .segmented button[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(14, 36, 32, 0.15);
+  }
+
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.75rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    height: max(480px, calc(100dvh - var(--topbar-h) - var(--viewbar-h) - 2px));
+    gap: 0;
+  }
+
+  .workspace[data-view="edit"] .pane--preview,
+  .workspace[data-view="preview"] .pane--editor { display: none; }
+
+  .pane__head { margin-bottom: 0.45rem; }
+  .sync-switch { display: none; }
+  .preview-foot .primary-btn { display: none; }
+  .editor { font-size: 16px; } /* prevents iOS zoom on focus */
+  .char-grid { max-height: 7.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.001ms !important; }
+}
+</style>
 </head>
 <body>
 
-  <a class="skip-link" href="#input-area">Skip to editor</a>
+  <a class="skip-link" href="#editor">Skip to editor</a>
 
   <header class="topbar">
     <div class="topbar__inner">
       <p class="topbar__mark">Bold <em>for WhatsApp</em></p>
-      <p class="topbar__tagline">Paste ChatGPT feedback. Get WhatsApp-ready bold text.</p>
+      <p class="topbar__tagline">Paste or type, format, preview, and copy a WhatsApp-ready message.</p>
     </div>
   </header>
 
-  <div class="steps-bar">
-    <div class="steps" id="steps">
-      <span class="step is-active" data-step="1"><span class="step__dot">1</span>Paste</span>
-      <span class="steps__sep" aria-hidden="true">&rarr;</span>
-      <span class="step" data-step="2"><span class="step__dot">2</span>Check preview</span>
-      <span class="steps__sep" aria-hidden="true">&rarr;</span>
-      <span class="step" data-step="3"><span class="step__dot">3</span>Copy</span>
+  <div class="viewbar">
+    <div class="segmented" role="tablist" aria-label="Choose view">
+      <button type="button" role="tab" id="view-edit-tab" data-view="edit" aria-selected="true" aria-controls="editor-pane">Edit</button>
+      <button type="button" role="tab" id="view-preview-tab" data-view="preview" aria-selected="false" aria-controls="preview-pane">Preview</button>
     </div>
+    <button type="button" class="primary-btn copy-btn" data-copy>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+      <span class="copy-btn__label">Copy</span>
+    </button>
   </div>
 
-  <main class="workspace">
+  <main class="workspace" id="workspace" data-view="edit">
 
-    <section class="pane pane--paste" aria-labelledby="paste-label">
+    <!-- ===================== Editor ===================== -->
+    <section class="pane pane--editor" id="editor-pane" aria-labelledby="editor-title">
       <div class="pane__head">
-        <h2 id="paste-label" class="pane__title">Paste</h2>
-        <div class="pane__actions">
-          <button id="input-expand-btn" class="icon-btn" type="button" aria-expanded="false" aria-controls="input-area" title="Enlarge the editor">
-            <span aria-hidden="true">⤢</span>
-            <span class="sr-only">Enlarge</span>
-          </button>
+        <h1 id="editor-title" class="pane__title">Paste &amp; Edit</h1>
+        <div class="pane__actions" id="editor-actions">
           <button id="sample-btn" class="link-btn" type="button">Try sample</button>
-          <button id="clear-btn" class="link-btn" type="button">Clear</button>
+          <button id="clear-btn" class="link-btn link-btn--danger" type="button">Clear</button>
+        </div>
+        <div class="confirm" id="clear-confirm" role="alertdialog" aria-label="Confirm clear" hidden>
+          <span>Clear all text?</span>
+          <button id="clear-yes" class="danger-btn" type="button">Clear</button>
+          <button id="clear-no" class="link-btn" type="button">Cancel</button>
         </div>
       </div>
-      <textarea
-        id="input-area"
-        class="field field--paper"
-        placeholder="Sir, **Micro Project Feedback**&#10;Project: **Resilient Claims Summariser**&#10;&#10;**1. Overall Observation**&#10;The project provides a useful starting point."
-        spellcheck="false"
-      ></textarea>
-      <p class="pane__meta">
-        <span id="input-count">0 characters</span>
-        <span class="pane__hint-static">Updates as you type</span>
-      </p>
+
+      <div class="card editor-card">
+        <div class="toolbar" role="toolbar" aria-label="Formatting" aria-controls="editor">
+          <div class="toolbar__group">
+            <button class="tb-btn" type="button" data-cmd="bold" aria-label="Bold"><span class="glyph-b" aria-hidden="true">B</span></button>
+            <button class="tb-btn" type="button" data-cmd="italic" aria-label="Italic"><span class="glyph-i" aria-hidden="true">I</span></button>
+            <button class="tb-btn" type="button" data-cmd="strike" aria-label="Strikethrough"><span class="glyph-s" aria-hidden="true">S</span></button>
+            <button class="tb-btn" type="button" data-cmd="mono" aria-label="Monospace"><span class="glyph-m" aria-hidden="true">&lt;/&gt;</span></button>
+          </div>
+          <span class="toolbar__sep" aria-hidden="true"></span>
+          <div class="toolbar__group">
+            <button class="tb-btn" type="button" data-cmd="bullet" aria-label="Bulleted list">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>
+            </button>
+            <button class="tb-btn" type="button" data-cmd="numbered" aria-label="Numbered list">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M4 4h1v5M3.5 9h3M6.5 19.5H3.5c0-1.2 3-1.8 3-3.2 0-.8-.7-1.3-1.5-1.3s-1.4.4-1.5 1"/></svg>
+            </button>
+            <button class="tb-btn" type="button" data-cmd="quote" aria-label="Quote">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14M9 7h11M9 12h11M9 17h7"/></svg>
+            </button>
+          </div>
+          <span class="toolbar__sep" aria-hidden="true"></span>
+          <div class="toolbar__group">
+            <button class="tb-btn" type="button" data-cmd="undo" aria-label="Undo" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+            </button>
+            <button class="tb-btn" type="button" data-cmd="redo" aria-label="Redo" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
+            </button>
+          </div>
+          <span class="toolbar__spacer"></span>
+          <div class="toolbar__group">
+            <button class="tb-btn" type="button" data-panel="symbols" aria-expanded="false" aria-controls="panel-symbols" title="Symbols &amp; special characters">
+              <span class="glyph-sym" aria-hidden="true">Ω</span><span class="tb-btn__label">Symbols</span>
+            </button>
+            <button class="tb-btn" type="button" data-panel="language" aria-expanded="false" aria-controls="panel-language" title="Language &amp; on-screen keyboard">
+              <span class="glyph-lang" aria-hidden="true" id="lang-glyph">अ</span><span class="tb-btn__label" id="lang-btn-label">Language</span>
+            </button>
+            <button class="tb-btn" type="button" data-panel="shortcuts" aria-expanded="false" aria-controls="panel-shortcuts" title="Keyboard shortcuts" aria-label="Keyboard shortcuts">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Symbols panel -->
+        <div class="panel" id="panel-symbols" role="region" aria-label="Symbols and special characters" hidden>
+          <div class="panel__head">
+            <h2 class="panel__title">Symbols &amp; special characters</h2>
+            <button class="panel__close" type="button" data-close-panel aria-label="Close symbols">×</button>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Symbol categories" id="symbol-tabs"></div>
+          <div class="char-grid" id="symbol-grid" role="tabpanel"></div>
+          <p class="panel__note">Click a symbol to insert it at the cursor.</p>
+        </div>
+
+        <!-- Language panel -->
+        <div class="panel" id="panel-language" role="region" aria-label="Language" hidden>
+          <div class="panel__head">
+            <h2 class="panel__title">Language</h2>
+            <button class="panel__close" type="button" data-close-panel aria-label="Close language">×</button>
+          </div>
+          <div class="lang-row">
+            <label for="lang-select">Writing in</label>
+            <select id="lang-select" class="select"></select>
+          </div>
+          <div class="char-grid" id="lang-grid" aria-label="On-screen keyboard"></div>
+          <p class="panel__note" id="lang-note">Type with your device keyboard in any language, or tap characters above to insert them.</p>
+        </div>
+
+        <!-- Shortcuts panel -->
+        <div class="panel" id="panel-shortcuts" role="region" aria-label="Keyboard shortcuts" hidden>
+          <div class="panel__head">
+            <h2 class="panel__title">Keyboard shortcuts</h2>
+            <button class="panel__close" type="button" data-close-panel aria-label="Close shortcuts">×</button>
+          </div>
+          <ul class="shortcut-list" id="shortcut-list"></ul>
+        </div>
+
+        <label for="editor" class="sr-only">Message editor</label>
+        <textarea
+          id="editor"
+          class="editor"
+          dir="auto"
+          spellcheck="true"
+          autocomplete="off"
+          placeholder="Paste your ChatGPT feedback or type your message here.&#10;&#10;Select text and use the toolbar to make it bold, italic, strikethrough or monospace. Markdown like **bold** and ## headings is converted automatically when you paste."
+        ></textarea>
+
+        <div class="statusbar">
+          <span class="statusbar__counts" id="counts" aria-live="polite">0 characters · 0 words</span>
+          <span class="statusbar__save" id="save-status"></span>
+        </div>
+      </div>
     </section>
 
-    <section class="pane pane--preview" aria-labelledby="preview-label">
+    <!-- ===================== Preview ===================== -->
+    <section class="pane pane--preview" id="preview-pane" aria-labelledby="preview-title">
       <div class="pane__head">
-        <h2 id="preview-label" class="pane__title">Preview <span class="pane__hint">— read-only, how it'll look</span></h2>
-        <button id="preview-expand-btn" class="icon-btn" type="button" aria-expanded="false" aria-controls="wallpaper" title="Enlarge the preview">
-          <span aria-hidden="true">⤢</span>
-          <span class="sr-only">Enlarge</span>
-        </button>
+        <h2 id="preview-title" class="pane__title">WhatsApp Preview</h2>
+        <label class="switch sync-switch" title="Scroll the editor and preview together">
+          <input type="checkbox" id="sync-toggle" checked>
+          Sync scroll
+        </label>
       </div>
 
-      <div class="wallpaper" id="wallpaper">
-        <div class="bubble bubble--empty" id="bubble">
-          <p class="bubble__text" id="bubble-text">Your formatted message will appear here.</p>
-          <span class="bubble__time" id="bubble-time" hidden></span>
+      <div class="card preview-card">
+        <div class="chat-head" aria-hidden="true">
+          <div class="chat-head__avatar">W</div>
+          <div>
+            <p class="chat-head__name">Message preview</p>
+            <p class="chat-head__sub">How it will look once sent</p>
+          </div>
         </div>
-      </div>
 
-      <div class="plain-head">
-        <h3 class="pane__subtitle">Plain text <span class="pane__hint">— this is what gets copied</span></h3>
-        <div class="plain-actions">
-          <button id="output-expand-btn" class="icon-btn" type="button" aria-expanded="false" aria-controls="output-area" title="Enlarge the editor">
-            <span aria-hidden="true">⤢</span>
-            <span class="sr-only">Enlarge</span>
+        <div class="wallpaper" id="wallpaper" tabindex="0" aria-label="Formatted message preview">
+          <div class="bubble bubble--empty" id="bubble">
+            <div class="bubble__text" id="bubble-text">Your formatted message will appear here.</div>
+            <div class="bubble__meta" id="bubble-meta" hidden>
+              <span id="bubble-time"></span>
+              <svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6.5 4.5 10 11 2.5M7 9l1 1 6.5-7.5"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-foot">
+          <span class="copy-status" id="copy-status" role="status" aria-live="polite">Copies with WhatsApp formatting (*bold*, _italic_…)</span>
+          <button type="button" class="primary-btn copy-btn" data-copy>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+            <span class="copy-btn__label">Copy for WhatsApp</span>
           </button>
-          <button id="bold-btn" class="icon-btn" type="button" title="Bold the selection (Ctrl+B / Cmd+B)">
-            <span aria-hidden="true">B</span>
-            <span class="sr-only">Bold selection</span>
-          </button>
-          <button id="copy-btn" class="primary-btn" type="button">Copy for WhatsApp</button>
         </div>
       </div>
-      <textarea
-        id="output-area"
-        class="field field--mono"
-        placeholder="Converted text you can fine-tune and copy will appear here."
-        spellcheck="false"
-      ></textarea>
-      <p class="pane__meta">
-        <span id="output-count">0 characters</span>
-        <span id="copy-status" class="copy-status" role="status" aria-live="polite">Select text, then tap B to bold it</span>
-      </p>
-      <p class="pane__tip">Tip: you can edit the plain text — the preview above updates to match.</p>
     </section>
 
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  /* ======================================================================
+   * Elements
+   * ==================================================================== */
+  const $ = (id) => document.getElementById(id);
+  const ed = $('editor');
+  const workspace = $('workspace');
+  const wallpaper = $('wallpaper');
+  const bubble = $('bubble');
+  const bubbleText = $('bubble-text');
+  const bubbleMeta = $('bubble-meta');
+  const bubbleTime = $('bubble-time');
+  const countsEl = $('counts');
+  const saveStatus = $('save-status');
+  const copyStatus = $('copy-status');
+  const copyBtns = document.querySelectorAll('[data-copy]');
+  const toastEl = $('toast');
+  const syncToggle = $('sync-toggle');
+  const clearBtn = $('clear-btn');
+  const editorActions = $('editor-actions');
+  const clearConfirm = $('clear-confirm');
+  const langSelect = $('lang-select');
+
+  const isMac = /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
+  const MOD = isMac ? '⌘' : 'Ctrl';
+
+  const STORE = {
+    draft: 'bfw:draft',
+    lang: 'bfw:lang',
+    sync: 'bfw:sync',
+    recent: 'bfw:recent-symbols',
+  };
+
+  const store = {
+    get(key, fallback) {
+      try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch (_) { return fallback; }
+    },
+    set(key, value) {
+      try { localStorage.setItem(key, value); return true; } catch (_) { return false; }
+    },
+    remove(key) {
+      try { localStorage.removeItem(key); } catch (_) { /* ignore */ }
+    },
+  };
+
+  const SAMPLE_TEXT = `## Micro Project Feedback
+Project: **Resilient Claims Summariser**
+
+**1. Overall Observation**
+The project provides a useful starting point, and the structure is _clean_. A few areas need attention before the next review:
+- **Error handling** for failed API calls
+- **Test coverage** for the summariser module
+- Remove the ~~unused~~ legacy config in \`settings.py\`
+
+**2. Next Steps**
+1. Add retries with backoff
+2. Write unit tests ✓
+3. Share the updated demo → by Friday
+
+> Keep up the good work! 🎉`;
+
+  /* ======================================================================
+   * Markdown → WhatsApp conversion
+   * Line-preserving: never adds or removes lines, so editor line N always
+   * corresponds to preview line N (used by synchronized scrolling).
+   * ==================================================================== */
+  function convertMarkdownLine(line) {
+    // ATX headings (# .. ######) → bold. Needs a space after the hashes so
+    // "#1 priority" or "C# code" are never mistaken for headings.
+    const heading = line.match(/^#{1,6}[ \t]+(.+?)[ \t]*#*$/);
+    if (heading) {
+      const text = heading[1].replace(/\*+/g, '').trim();
+      return text ? `*${text}*` : line;
+    }
+    return line
+      // ***bold italic*** → *_bold italic_*
+      .replace(/\*\*\*(?=\S)(.+?)(?<=\S)\*\*\*/g, '*_$1_*')
+      // **bold** → *bold* (same-line pairs only; lone ** stays untouched)
+      .replace(/\*\*(.+?)\*\*/g, (m, inner) => (inner.trim() ? `*${inner.trim()}*` : m))
+      // ~~strike~~ → ~strike~
+      .replace(/~~(.+?)~~/g, (m, inner) => (inner.trim() ? `~${inner.trim()}~` : m))
+      // [label](https://url) → label (https://url)
+      .replace(/\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)/g, (m, label, url) => (label === url ? url : `${label} (${url})`));
+  }
+
+  function toWhatsApp(text) {
+    let inFence = false;
+    return text.split('\n').map((line) => {
+      const fence = line.match(/^(\s*)```[\w+-]*\s*$/);
+      if (fence) {
+        inFence = !inFence;
+        return fence[1] + '```'; // drop language tags such as ```python
+      }
+      return inFence ? line : convertMarkdownLine(line);
+    }).join('\n');
+  }
+
+  /* ======================================================================
+   * WhatsApp → HTML preview rendering
+   * ==================================================================== */
+  const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  const escapeHtml = (s) => s.replace(/[&<>"']/g, (ch) => HTML_ESCAPES[ch]);
+
+  // WhatsApp only treats a marker as formatting when the opening marker is at
+  // a word boundary followed by a non-space, and the closing marker follows a
+  // non-space and sits at a word boundary. So snake_case and 2*3*4 stay plain.
+  const B = '[\\s\\p{P}\\p{S}]';
+  const markerRegex = (m) => new RegExp(`(^|${B})${m}(?=\\S)([^\\n]*?\\S)${m}(?=$|${B})`, 'gmu');
+  const INLINE_RULES = [
+    [markerRegex('~'), 's'],
+    [markerRegex('_'), 'em'],
+    [markerRegex('\\*'), 'strong'],
+  ];
+
+  function renderInline(text) {
+    const tokens = [];
+    const keep = (html) => `\u0000${tokens.push(html) - 1}\u0000`;
+
+    let s = text
+      .replace(/```([\s\S]+?)```/g, (_, c) => keep(`<span class="mono">${escapeHtml(c)}</span>`))
+      .replace(/`([^`\n]+)`/g, (_, c) => keep(`<code class="code">${escapeHtml(c)}</code>`))
+      .replace(/\bhttps?:\/\/[^\s<>"]+[^\s<>".,;:!?)\]'*_~]/g, (url) => keep(`<span class="link">${escapeHtml(url)}</span>`));
+
+    s = escapeHtml(s);
+    for (const [re, tag] of INLINE_RULES) {
+      s = s.replace(re, (_, pre, inner) => `${pre}<${tag}>${inner}</${tag}>`);
+    }
+    s = s.replace(/\n/g, '<br>');
+    return s.replace(/\u0000(\d+)\u0000/g, (_, n) => tokens[Number(n)]);
+  }
+
+  function renderLine(line) {
+    if (!line.trim()) return { cls: '', html: '<br>' };
+    let m;
+    if ((m = line.match(/^>\s?(.*)$/))) {
+      return { cls: ' ln--quote', html: renderInline(m[1]) || '<br>' };
+    }
+    if ((m = line.match(/^\s*[-*]\s+(.*)$/))) {
+      return { cls: ' ln--li', html: `<span class="li-mark">•</span><span class="li-body">${renderInline(m[1])}</span>` };
+    }
+    if ((m = line.match(/^\s*(\d{1,3})\.\s+(.*)$/))) {
+      return { cls: ' ln--li', html: `<span class="li-mark">${m[1]}.</span><span class="li-body">${renderInline(m[2])}</span>` };
+    }
+    return { cls: '', html: renderInline(line) };
+  }
+
+  // Each block carries data-line / data-end with the editor line range it
+  // represents, so scrolling can be mapped line-to-line.
+  function renderPreviewHtml(text) {
+    const lines = text.split('\n');
+    const out = [];
+    const fenceCount = (l) => (l.match(/```/g) || []).length;
+
+    for (let i = 0; i < lines.length; i++) {
+      // A line with an odd number of ``` opens a multi-line monospace block.
+      if (fenceCount(lines[i]) % 2 === 1) {
+        let j = i + 1;
+        while (j < lines.length && fenceCount(lines[j]) % 2 === 0) j++;
+        if (j < lines.length) {
+          const block = lines.slice(i, j + 1).join('\n');
+          out.push(`<div class="ln" dir="auto" data-line="${i}" data-end="${j}">${renderInline(block)}</div>`);
+          i = j;
+          continue;
+        }
+      }
+      const { cls, html } = renderLine(lines[i]);
+      out.push(`<div class="ln${cls}" dir="auto" data-line="${i}" data-end="${i}">${html}</div>`);
+    }
+    return out.join('');
+  }
+
+  /* ======================================================================
+   * Undo / redo history
+   * ==================================================================== */
+  const history = { stack: [], index: -1, lastKind: null, lastTime: 0 };
+  const undoBtn = document.querySelector('[data-cmd="undo"]');
+  const redoBtn = document.querySelector('[data-cmd="redo"]');
+
+  function snapshot() {
+    return { value: ed.value, start: ed.selectionStart, end: ed.selectionEnd };
+  }
+
+  // kind: 'type' / 'delete' bursts are merged into one undo step;
+  // null means a discrete edit (paste, toolbar action, clear…).
+  function recordHistory(kind = null, breakAfter = false) {
+    const now = Date.now();
+    const state = snapshot();
+    const top = history.stack[history.index];
+    if (top && top.value === state.value) { top.start = state.start; top.end = state.end; return; }
+
+    history.stack.length = history.index + 1;
+    if (kind && kind === history.lastKind && now - history.lastTime < 1200 && history.index > 0) {
+      history.stack[history.index] = state;
+    } else {
+      history.stack.push(state);
+      history.index++;
+      if (history.stack.length > 300) { history.stack.shift(); history.index--; }
+    }
+    history.lastKind = breakAfter ? null : kind;
+    history.lastTime = now;
+    updateUndoButtons();
+  }
+
+  function restore(state) {
+    ed.value = state.value;
+    ed.focus({ preventScroll: true });
+    ed.setSelectionRange(state.start, state.end);
+    history.lastKind = null;
+    onContentChange();
+    updateUndoButtons();
+  }
+
+  function undo() {
+    if (history.index <= 0) return;
+    history.index--;
+    restore(history.stack[history.index]);
+  }
+
+  function redo() {
+    if (history.index >= history.stack.length - 1) return;
+    history.index++;
+    restore(history.stack[history.index]);
+  }
+
+  function updateUndoButtons() {
+    undoBtn.disabled = history.index <= 0;
+    redoBtn.disabled = history.index >= history.stack.length - 1;
+  }
+
+  /* ======================================================================
+   * Editing helpers (preserve selection & cursor position)
+   * ==================================================================== */
+  function replaceRange(start, end, text, selStart, selEnd) {
+    const scrollTop = ed.scrollTop;
+    ed.focus({ preventScroll: true });
+    ed.setRangeText(text, start, end);
+    ed.setSelectionRange(selStart, selEnd ?? selStart);
+    ed.scrollTop = scrollTop;
+    recordHistory(null);
+    onContentChange();
+  }
+
+  function insertAtCursor(text) {
+    const { selectionStart: s, selectionEnd: e } = ed;
+    replaceRange(s, e, text, s + text.length);
+  }
+
+  const WORD_CHAR = /[\p{L}\p{M}\p{N}'’-]/u;
+
+  function toggleInline(marker) {
+    const value = ed.value;
+    const ml = marker.length;
+    let s = ed.selectionStart;
+    let e = ed.selectionEnd;
+
+    if (s === e) {
+      // No selection: format the word under the cursor, if any…
+      let ws = s;
+      let we = e;
+      while (ws > 0 && WORD_CHAR.test(value[ws - 1])) ws--;
+      while (we < value.length && WORD_CHAR.test(value[we])) we++;
+      if (ws === we) {
+        // …otherwise insert an empty pair and put the cursor between them.
+        replaceRange(s, e, marker + marker, s + ml);
+        return;
+      }
+      s = ws; e = we;
+    }
+
+    // WhatsApp ignores markers next to spaces, so leave edge whitespace out.
+    while (s < e && /\s/.test(value[s])) s++;
+    while (e > s && /\s/.test(value[e - 1])) e--;
+    if (s === e) return;
+
+    const sel = value.slice(s, e);
+
+    // Already wrapped from the outside → unwrap.
+    if (s >= ml && value.slice(s - ml, s) === marker && value.slice(e, e + ml) === marker) {
+      replaceRange(s - ml, e + ml, sel, s - ml, e - ml);
+      return;
+    }
+    // Selection includes the markers → unwrap.
+    if (sel.length > ml * 2 && sel.startsWith(marker) && sel.endsWith(marker)) {
+      const inner = sel.slice(ml, -ml);
+      replaceRange(s, e, inner, s, s + inner.length);
+      return;
+    }
+    // Multi-line selection: WhatsApp formatting does not cross lines, so
+    // format every non-empty line separately (monospace blocks excepted).
+    if (sel.includes('\n') && marker !== '```') {
+      const lines = sel.split('\n');
+      const isWrapped = (t) => t.length > ml * 2 && t.startsWith(marker) && t.endsWith(marker);
+      const nonEmpty = lines.map((l) => l.trim()).filter(Boolean);
+      const unwrap = nonEmpty.length > 0 && nonEmpty.every(isWrapped);
+      const out = lines.map((line) => {
+        const [, lead, core, trail] = line.match(/^(\s*)(.*?)(\s*)$/);
+        if (!core) return line;
+        return lead + (unwrap ? core.slice(ml, -ml) : marker + core + marker) + trail;
+      }).join('\n');
+      replaceRange(s, e, out, s, s + out.length);
+      return;
+    }
+    replaceRange(s, e, marker + sel + marker, s + ml, e + ml);
+  }
+
+  const LINE_PREFIXES = {
+    bullet: { test: /^\s*[-*]\s+/, make: () => '- ' },
+    numbered: { test: /^\s*\d{1,3}\.\s+/, make: (n) => `${n}. ` },
+    quote: { test: /^>\s?/, make: () => '> ' },
+  };
+  const ANY_PREFIX = /^(\s*[-*]\s+|\s*\d{1,3}\.\s+|>\s?)/;
+
+  function toggleLinePrefix(kind) {
+    const value = ed.value;
+    const rule = LINE_PREFIXES[kind];
+    let s = ed.selectionStart;
+    let e = ed.selectionEnd;
+    if (e > s && value[e - 1] === '\n') e--; // ignore a trailing newline in the selection
+    const lineStart = value.lastIndexOf('\n', s - 1) + 1;
+    let lineEnd = value.indexOf('\n', e);
+    if (lineEnd === -1) lineEnd = value.length;
+
+    const lines = value.slice(lineStart, lineEnd).split('\n');
+    const nonEmpty = lines.filter((l) => l.trim());
+    const removing = nonEmpty.length > 0 && nonEmpty.every((l) => rule.test.test(l));
+
+    let n = 0;
+    const out = lines.map((line) => {
+      if (removing) return line.replace(rule.test, '');
+      if (!line.trim() && lines.length > 1) return line;
+      n++;
+      return rule.make(n) + line.replace(ANY_PREFIX, '');
+    }).join('\n');
+
+    const caretInLine = lines.length === 1 && s === e;
+    const delta = out.length - (lineEnd - lineStart);
+    if (caretInLine) {
+      const pos = Math.max(lineStart, s + delta);
+      replaceRange(lineStart, lineEnd, out, pos);
+    } else {
+      replaceRange(lineStart, lineEnd, out, lineStart, lineStart + out.length);
+    }
+  }
+
+  const COMMANDS = {
+    bold: () => toggleInline('*'),
+    italic: () => toggleInline('_'),
+    strike: () => toggleInline('~'),
+    mono: () => toggleInline('```'),
+    bullet: () => toggleLinePrefix('bullet'),
+    numbered: () => toggleLinePrefix('numbered'),
+    quote: () => toggleLinePrefix('quote'),
+    undo,
+    redo,
+  };
+
+  /* ======================================================================
+   * Live preview, counters, draft saving
+   * ==================================================================== */
+  let renderQueued = false;
+
+  function onContentChange() {
+    if (renderQueued) return;
+    renderQueued = true;
+    requestAnimationFrame(() => {
+      renderQueued = false;
+      renderPreview();
+      updateCounts();
+      updateButtons();
+      scheduleSave();
+      editorLayoutDirty = true;
+      syncFrom('editor', true);
+    });
+  }
+
+  function renderPreview() {
+    const text = toWhatsApp(ed.value);
+    const hasContent = text.trim().length > 0;
+    bubble.classList.toggle('bubble--empty', !hasContent);
+    bubbleMeta.hidden = !hasContent;
+    if (hasContent) {
+      bubbleText.innerHTML = renderPreviewHtml(text);
+      bubbleTime.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    } else {
+      bubbleText.textContent = 'Your formatted message will appear here.';
+    }
+    previewLayoutDirty = true;
+  }
+
+  const graphemes = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+  const wordSeg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'word' }) : null;
+
+  function countText(text) {
+    let chars = 0;
+    let words = 0;
+    if (graphemes) { for (const _ of graphemes.segment(text)) chars++; } else { chars = Array.from(text).length; }
+    if (wordSeg) { for (const seg of wordSeg.segment(text)) if (seg.isWordLike) words++; } else { words = (text.match(/\S+/g) || []).length; }
+    return { chars, words };
+  }
+
+  const plural = (n, word) => `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`;
+
+  function updateCounts() {
+    const text = ed.value;
+    const { chars, words } = countText(text);
+    const lines = text ? text.split('\n').length : 0;
+    countsEl.textContent = `${plural(chars, 'character')} · ${plural(words, 'word')}` + (lines > 1 ? ` · ${plural(lines, 'line')}` : '');
+  }
+
+  function updateButtons() {
+    const empty = !ed.value.trim();
+    clearBtn.disabled = !ed.value;
+    copyBtns.forEach((b) => { b.disabled = empty; });
+  }
+
+  let saveTimer = null;
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      if (!ed.value) { store.remove(STORE.draft); saveStatus.textContent = ''; return; }
+      saveStatus.textContent = store.set(STORE.draft, ed.value) ? 'Draft saved in this browser' : '';
+    }, 400);
+  }
+
+  /* ======================================================================
+   * Synchronized scrolling (line-anchored, both directions)
+   * ==================================================================== */
+  const mirror = document.createElement('div');
+  mirror.className = 'mirror';
+  mirror.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(mirror);
+
+  let editorLayoutDirty = true;
+  let previewLayoutDirty = true;
+  let lineTops = [];     // top of each editor line in textarea content coords
+  let editorEnd = 0;
+  let blocks = [];       // [{start, end, top, height}] in wallpaper content coords
+  let activePane = 'editor';
+  const suppressUntil = { editor: 0, preview: 0 };
+
+  const MIRROR_PROPS = ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'letterSpacing', 'lineHeight',
+    'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'tabSize', 'textTransform', 'wordSpacing', 'direction'];
+
+  function measureEditor() {
+    if (!editorLayoutDirty) return;
+    const cs = getComputedStyle(ed);
+    MIRROR_PROPS.forEach((p) => { mirror.style[p] = cs[p]; });
+    mirror.style.boxSizing = 'border-box';
+    mirror.style.width = ed.clientWidth + 'px';
+    const frag = document.createDocumentFragment();
+    for (const line of ed.value.split('\n')) {
+      const div = document.createElement('div');
+      div.textContent = line || '​';
+      frag.appendChild(div);
+    }
+    mirror.replaceChildren(frag);
+    const kids = mirror.children;
+    lineTops = Array.from(kids, (k) => k.offsetTop);
+    const last = kids[kids.length - 1];
+    editorEnd = last ? last.offsetTop + last.offsetHeight : 0;
+    mirror.replaceChildren();
+    editorLayoutDirty = false;
+  }
+
+  function measurePreview() {
+    if (!previewLayoutDirty) return;
+    const base = wallpaper.getBoundingClientRect().top - wallpaper.scrollTop;
+    blocks = bubble.classList.contains('bubble--empty') ? [] : Array.from(bubbleText.children, (el) => {
+      const r = el.getBoundingClientRect();
+      return { start: +el.dataset.line, end: +el.dataset.end, top: r.top - base, height: r.height };
+    });
+    previewLayoutDirty = false;
+  }
+
+  // Editor scroll position → fractional line number.
+  function editorYToLine(y) {
+    let lo = 0;
+    let hi = lineTops.length - 1;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (lineTops[mid] <= y) lo = mid; else hi = mid - 1; }
+    const top = lineTops[lo];
+    const next = lo + 1 < lineTops.length ? lineTops[lo + 1] : editorEnd;
+    return lo + Math.min(1, Math.max(0, (y - top) / Math.max(1, next - top)));
+  }
+
+  function lineToEditorY(f) {
+    const i = Math.min(lineTops.length - 1, Math.floor(f));
+    const top = lineTops[i];
+    const next = i + 1 < lineTops.length ? lineTops[i + 1] : editorEnd;
+    return top + (f - i) * (next - top);
+  }
+
+  function lineToPreviewY(f) {
+    const line = Math.floor(f);
+    let b = blocks[blocks.length - 1];
+    for (const blk of blocks) { if (line <= blk.end) { b = blk; break; } }
+    const span = b.end - b.start + 1;
+    const within = Math.min(1, Math.max(0, (f - b.start) / span));
+    return b.top + within * b.height;
+  }
+
+  function previewYToLine(y) {
+    let b = blocks[0];
+    for (const blk of blocks) { if (blk.top <= y) b = blk; else break; }
+    const within = Math.min(1, Math.max(0, (y - b.top) / Math.max(1, b.height)));
+    return b.start + within * (b.end - b.start + 1);
+  }
+
+  function isMobileView() { return window.matchMedia('(max-width: 820px)').matches; }
+
+  function setScroll(target, el, value) {
+    const v = Math.round(value);
+    if (Math.abs(el.scrollTop - v) < 1) return;
+    suppressUntil[target] = performance.now() + 120;
+    el.scrollTop = v;
+  }
+
+  function syncFrom(source, force = false) {
+    if (!syncToggle.checked) return;
+    if (isMobileView() && !force) return;
+    if (ed.offsetParent === null || wallpaper.offsetParent === null) return;
+    measureEditor();
+    measurePreview();
+    if (!blocks.length || !lineTops.length) return;
+
+    const edMax = ed.scrollHeight - ed.clientHeight;
+    const pvMax = wallpaper.scrollHeight - wallpaper.clientHeight;
+    const pvBase = blocks[0].top;
+    const edBase = lineTops[0];
+
+    if (source === 'editor') {
+      if (pvMax <= 0) return;
+      let target;
+      if (ed.scrollTop <= 0) target = 0;
+      else if (ed.scrollTop >= edMax - 1) target = pvMax;
+      else target = lineToPreviewY(editorYToLine(ed.scrollTop + edBase)) - pvBase;
+      setScroll('preview', wallpaper, Math.min(pvMax, Math.max(0, target)));
+    } else {
+      if (edMax <= 0) return;
+      let target;
+      if (wallpaper.scrollTop <= 0) target = 0;
+      else if (wallpaper.scrollTop >= pvMax - 1) target = edMax;
+      else target = lineToEditorY(previewYToLine(wallpaper.scrollTop + pvBase)) - edBase;
+      setScroll('editor', ed, Math.min(edMax, Math.max(0, target)));
+    }
+  }
+
+  function onScroll(source) {
+    if (performance.now() < suppressUntil[source]) return;
+    if (activePane !== source) return;
+    syncFrom(source);
+  }
+
+  ed.addEventListener('scroll', () => onScroll('editor'), { passive: true });
+  wallpaper.addEventListener('scroll', () => onScroll('preview'), { passive: true });
+
+  for (const [el, name] of [[ed, 'editor'], [wallpaper, 'preview']]) {
+    for (const evt of ['pointerenter', 'pointerdown', 'wheel', 'touchstart', 'focus']) {
+      el.addEventListener(evt, () => { activePane = name; }, { passive: true });
+    }
+  }
+
+  const relayout = () => { editorLayoutDirty = true; previewLayoutDirty = true; };
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(relayout);
+    ro.observe(ed);
+    ro.observe(wallpaper);
+  }
+  window.addEventListener('resize', relayout);
+  if (document.fonts) {
+    document.fonts.addEventListener?.('loadingdone', relayout);
+    document.fonts.ready.then(relayout);
+  }
+
+  syncToggle.checked = store.get(STORE.sync, '1') === '1';
+  syncToggle.addEventListener('change', () => {
+    store.set(STORE.sync, syncToggle.checked ? '1' : '0');
+    if (syncToggle.checked) syncFrom('editor');
+  });
+
+  /* ======================================================================
+   * Copy for WhatsApp
+   * ==================================================================== */
+  let copyResetTimer = null;
+
+  async function copyForWhatsApp() {
+    const text = toWhatsApp(ed.value);
+    if (!text.trim()) { showToast('Nothing to copy yet — type or paste a message first.', true); return; }
+
+    let ok = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch (_) { ok = false; }
+
+    if (!ok) {
+      // Fallback for file:// pages and older browsers.
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+      ta.remove();
+    }
+
+    clearTimeout(copyResetTimer);
+    if (ok) {
+      showToast('Copied successfully! Paste it into WhatsApp.');
+      setCopyStatus('Copied successfully!', 'is-ok');
+      copyBtns.forEach((b) => {
+        b.classList.add('is-done');
+        b.querySelector('.copy-btn__label').textContent = 'Copied ✓';
+      });
+    } else {
+      showToast('Copy failed — select the text in the editor and copy it manually.', true);
+      setCopyStatus('Copy failed. Select all and copy manually.', 'is-error');
+    }
+    copyResetTimer = setTimeout(resetCopyUi, 2200);
+  }
+
+  const DEFAULT_COPY_STATUS = copyStatus.textContent;
+  function setCopyStatus(msg, cls) {
+    copyStatus.textContent = msg;
+    copyStatus.className = 'copy-status ' + (cls || '');
+  }
+
+  function resetCopyUi() {
+    setCopyStatus(DEFAULT_COPY_STATUS, '');
+    copyBtns.forEach((b) => {
+      b.classList.remove('is-done');
+      b.querySelector('.copy-btn__label').textContent = b.closest('.viewbar') ? 'Copy' : 'Copy for WhatsApp';
+    });
+  }
+
+  copyBtns.forEach((b) => b.addEventListener('click', copyForWhatsApp));
+
+  /* ======================================================================
+   * Toast
+   * ==================================================================== */
+  let toastTimer = null;
+  function showToast(message, isError = false) {
+    toastEl.textContent = message;
+    toastEl.classList.toggle('is-error', isError);
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2400);
+  }
+
+  /* ======================================================================
+   * Clear (with confirmation) & sample
+   * ==================================================================== */
+  let confirmTimer = null;
+
+  function askClear() {
+    if (!ed.value) return;
+    editorActions.hidden = true;
+    clearConfirm.hidden = false;
+    $('clear-no').focus();
+    clearTimeout(confirmTimer);
+    confirmTimer = setTimeout(cancelClear, 6000);
+  }
+
+  function cancelClear(refocus = true) {
+    clearTimeout(confirmTimer);
+    const wasOpen = !clearConfirm.hidden;
+    clearConfirm.hidden = true;
+    editorActions.hidden = false;
+    if (wasOpen && refocus) clearBtn.focus();
+  }
+
+  function doClear() {
+    cancelClear(false);
+    replaceRange(0, ed.value.length, '', 0);
+    resetCopyUi();
+    showToast(`Cleared. Press ${MOD}+Z to undo.`);
+  }
+
+  clearBtn.addEventListener('click', askClear);
+  $('clear-yes').addEventListener('click', doClear);
+  $('clear-no').addEventListener('click', () => cancelClear());
+  clearConfirm.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); cancelClear(); } });
+
+  $('sample-btn').addEventListener('click', () => {
+    const sample = toWhatsApp(SAMPLE_TEXT);
+    replaceRange(0, ed.value.length, sample, sample.length);
+    ed.scrollTop = 0;
+    setView('edit');
+  });
+
+  /* ======================================================================
+   * Paste: convert ChatGPT-style Markdown to WhatsApp formatting on the fly
+   * ==================================================================== */
+  ed.addEventListener('paste', (event) => {
+    const text = event.clipboardData && event.clipboardData.getData('text/plain');
+    if (!text) return;
+    const converted = toWhatsApp(text.replace(/\r\n?/g, '\n'));
+    if (converted === text) return; // let the browser paste normally
+    event.preventDefault();
+    insertAtCursor(converted);
+    showToast('Converted Markdown to WhatsApp formatting.');
+  });
+
+  /* ======================================================================
+   * Typing & history integration
+   * ==================================================================== */
+  ed.addEventListener('beforeinput', (event) => {
+    // Route the browser's own undo/redo (context menu, shake-to-undo) through
+    // our history so toolbar edits are undoable too.
+    if (event.inputType === 'historyUndo') { event.preventDefault(); undo(); }
+    else if (event.inputType === 'historyRedo') { event.preventDefault(); redo(); }
+  });
+
+  ed.addEventListener('input', (event) => {
+    const t = event.inputType || '';
+    let kind = null;
+    if (t === 'insertText' || t === 'insertCompositionText' || t === 'insertReplacementText') kind = 'type';
+    else if (t.startsWith('delete')) kind = 'delete';
+    const wordBoundary = kind === 'type' && typeof event.data === 'string' && /\s/.test(event.data);
+    recordHistory(kind, wordBoundary);
+    onContentChange();
+  });
+
+  ed.addEventListener('select', () => { const top = history.stack[history.index]; if (top && top.value === ed.value) { top.start = ed.selectionStart; top.end = ed.selectionEnd; } });
+
+  /* ======================================================================
+   * Toolbar
+   * ==================================================================== */
+  const toolbar = document.querySelector('.toolbar');
+
+  // Keep the editor's focus & selection when clicking toolbar/panel buttons.
+  document.querySelectorAll('.toolbar, .panel').forEach((el) => {
+    el.addEventListener('mousedown', (e) => {
+      if (e.target.closest('button') && !e.target.closest('select')) e.preventDefault();
+    });
+  });
+
+  toolbar.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    if (btn.dataset.cmd) COMMANDS[btn.dataset.cmd]();
+    else if (btn.dataset.panel) togglePanel(btn.dataset.panel);
+  });
+
+  const SHORTCUTS = [
+    { label: 'Bold', cmd: 'bold', keys: [MOD, 'B'], test: (e, k) => !e.shiftKey && k === 'b' },
+    { label: 'Italic', cmd: 'italic', keys: [MOD, 'I'], test: (e, k) => !e.shiftKey && k === 'i' },
+    { label: 'Strikethrough', cmd: 'strike', keys: [MOD, 'Shift', 'X'], test: (e, k) => e.shiftKey && k === 'x' },
+    { label: 'Monospace', cmd: 'mono', keys: [MOD, 'E'], test: (e, k) => !e.shiftKey && k === 'e' },
+    { label: 'Bulleted list', cmd: 'bullet', keys: [MOD, 'Shift', '8'], test: (e) => e.shiftKey && e.code === 'Digit8' },
+    { label: 'Numbered list', cmd: 'numbered', keys: [MOD, 'Shift', '7'], test: (e) => e.shiftKey && e.code === 'Digit7' },
+    { label: 'Quote', cmd: 'quote', keys: [MOD, 'Shift', '9'], test: (e) => e.shiftKey && e.code === 'Digit9' },
+    { label: 'Undo', cmd: 'undo', keys: [MOD, 'Z'], test: (e, k) => !e.shiftKey && k === 'z' },
+    { label: 'Redo', cmd: 'redo', keys: isMac ? [MOD, 'Shift', 'Z'] : [MOD, 'Y'], test: (e, k) => (e.shiftKey && k === 'z') || (!e.shiftKey && k === 'y') },
+    { label: 'Copy for WhatsApp', cmd: 'copy', keys: [MOD, 'Enter'], test: (e, k) => k === 'enter', global: true },
+  ];
+
+  const keysText = (keys) => keys.join(isMac ? '' : '+').replace('Shift', isMac ? '⇧' : 'Shift');
+
+  // Tooltips with shortcuts on the toolbar buttons.
+  SHORTCUTS.forEach((sc) => {
+    const btn = document.querySelector(`.tb-btn[data-cmd="${sc.cmd}"]`);
+    if (btn) btn.title = `${sc.label} (${keysText(sc.keys)})`;
+  });
+
+  $('shortcut-list').innerHTML = SHORTCUTS.concat([{ label: 'Close panel / cancel', keys: ['Esc'] }])
+    .map((sc) => `<li><span>${sc.label}</span><span>${sc.keys.map((k) => `<kbd>${escapeHtml(k === 'Shift' && isMac ? '⇧' : k)}</kbd>`).join(' ')}</span></li>`)
+    .join('');
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (!clearConfirm.hidden) { cancelClear(); return; }
+      if (openPanel) { closePanels(); ed.focus(); }
+      return;
+    }
+    if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+    const k = (e.key || '').toLowerCase();
+    const inEditor = e.target === ed;
+    const inOtherField = !inEditor && e.target.matches && e.target.matches('input, select, textarea');
+    for (const sc of SHORTCUTS) {
+      if (!sc.test(e, k)) continue;
+      if (inOtherField) return;
+      if (!inEditor && !sc.global && !['undo', 'redo'].includes(sc.cmd)) return;
+      e.preventDefault();
+      if (sc.cmd === 'copy') copyForWhatsApp();
+      else COMMANDS[sc.cmd]();
+      return;
+    }
+  });
+
+  /* ======================================================================
+   * Panels
+   * ==================================================================== */
+  let openPanel = null;
+
+  function togglePanel(name) {
+    if (openPanel === name) { closePanels(); return; }
+    closePanels();
+    openPanel = name;
+    $(`panel-${name}`).hidden = false;
+    document.querySelector(`[data-panel="${name}"]`).setAttribute('aria-expanded', 'true');
+    relayout();
+  }
+
+  function closePanels() {
+    document.querySelectorAll('.panel').forEach((p) => { p.hidden = true; });
+    document.querySelectorAll('[data-panel]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    openPanel = null;
+    relayout();
+  }
+
+  document.querySelectorAll('[data-close-panel]').forEach((b) => b.addEventListener('click', () => { closePanels(); ed.focus(); }));
+
+  /* ---------- Symbols ---------- */
+  const SYMBOLS = {
+    Common: '★ ☆ ✓ ✔ ✕ ✖ ✗ ✘ • · … — – ‘ ’ “ ” « » ‹ › © ® ™ § ¶ † ‡ № ° ′ ″ ¡ ¿ ※ ‼ ⁉',
+    Currency: '₹ $ € £ ¥ ¢ ₩ ₽ ₺ ₦ ₱ ₫ ₪ ₴ ₸ ₭ ₮ ₲ ₵ ₡ ₣ ₤ ฿ ₿ ﷼ ৳ ₨',
+    Math: '+ − × ÷ = ≠ ≈ ≡ < > ≤ ≥ ± ∓ √ ∛ ∞ ∑ ∏ ∫ ∂ ∆ ∇ π µ ‰ % ½ ⅓ ⅔ ¼ ¾ ⅛ ¹ ² ³ ⁿ ∈ ∉ ∩ ∪ ⊂ ⊃ ∀ ∃ ∴ ∵ ∠ ⊥ ∥ ∝ ∅ ∧ ∨ ¬',
+    Arrows: '→ ← ↑ ↓ ↔ ↕ ⇒ ⇐ ⇑ ⇓ ⇔ ↗ ↘ ↙ ↖ ↩ ↪ ⤴ ⤵ ⟶ ⟵ ⟹ ➜ ➔ ➙ ➛ ➝ ➞ ➟ ➠ ➤ ➥ ➦ ▲ ▼ ◀ ▶',
+    Bullets: '• ◦ ‣ ⁃ ▪ ▫ ■ □ ● ○ ◆ ◇ ◉ ◎ ► ▻ ☐ ☑ ☒ ① ② ③ ④ ⑤ ⑥ ⑦ ⑧ ⑨ ⑩ ❶ ❷ ❸ ❹ ❺ ❻ ❼ ❽ ❾ ❿',
+    Decorative: '♥ ♡ ❤ ❣ ✦ ✧ ✩ ✪ ✫ ✬ ✭ ✮ ✯ ✰ ❀ ❁ ✿ ❖ ❦ ❧ ☀ ☁ ☂ ☃ ☎ ☕ ♪ ♫ ☺ ✌ ✍ ✉ ⚑ ⚡ ✨ ❄ ☘ ⚘',
+    Emoji: '👍 👏 🙌 🙏 🎉 ✅ ❌ ⚠️ ❗ ❓ 💡 📌 📝 📎 📊 📈 📅 ⏰ 🎯 🔥 ⭐ 🌟 💯 🚀 👉 👇 👆 😊 🙂 😀 🤝 💪 🏆 📢 🔔',
+  };
+
+  let recentSymbols = [];
+  try { recentSymbols = JSON.parse(store.get(STORE.recent, '[]')) || []; } catch (_) { recentSymbols = []; }
+
+  const symbolTabs = $('symbol-tabs');
+  const symbolGrid = $('symbol-grid');
+  let currentSymbolTab = recentSymbols.length ? 'Recent' : 'Common';
+
+  const codePointLabel = (ch) => Array.from(ch).map((c) => 'U+' + c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')).join(' ');
+
+  function charButton(ch, insert = ch, label = ch) {
+    return `<button type="button" class="char-btn" data-insert="${escapeHtml(insert)}" title="${escapeHtml(insert)}  ${codePointLabel(insert)}">${escapeHtml(label)}</button>`;
+  }
+
+  function renderSymbolTabs() {
+    const names = ['Recent', ...Object.keys(SYMBOLS)];
+    symbolTabs.innerHTML = names.map((n) =>
+      `<button type="button" class="tab" role="tab" data-tab="${n}" aria-selected="${n === currentSymbolTab}">${n}</button>`).join('');
+  }
+
+  function renderSymbolGrid() {
+    const list = currentSymbolTab === 'Recent' ? recentSymbols : SYMBOLS[currentSymbolTab].split(' ');
+    symbolGrid.innerHTML = list.length
+      ? list.map((ch) => charButton(ch)).join('')
+      : '<p class="char-grid__empty">Symbols you insert will show up here.</p>';
+  }
+
+  symbolTabs.addEventListener('click', (e) => {
+    const tab = e.target.closest('[data-tab]');
+    if (!tab) return;
+    currentSymbolTab = tab.dataset.tab;
+    renderSymbolTabs();
+    renderSymbolGrid();
+  });
+
+  symbolGrid.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-insert]');
+    if (!btn) return;
+    const ch = btn.dataset.insert;
+    insertAtCursor(ch);
+    recentSymbols = [ch, ...recentSymbols.filter((c) => c !== ch)].slice(0, 24);
+    store.set(STORE.recent, JSON.stringify(recentSymbols));
+    if (currentSymbolTab === 'Recent') renderSymbolGrid();
+  });
+
+  renderSymbolTabs();
+  renderSymbolGrid();
+
+  /* ---------- Languages ---------- */
+  const LANGUAGES = [
+    { code: 'en', name: 'English', native: 'English', glyph: 'A', chars: 'á à â ä ã å ā é è ê ë ē í ì î ï ó ò ô ö õ ø ú ù û ü ñ ç ß æ œ Á É Í Ó Ú Ñ Ç Ü' },
+    { code: 'te', name: 'Telugu', native: 'తెలుగు', glyph: 'అ', range: [0x0C00, 0x0C7F], font: 'Noto Sans Telugu' },
+    { code: 'hi', name: 'Hindi', native: 'हिन्दी', glyph: 'अ', range: [0x0900, 0x097F], font: 'Noto Sans Devanagari' },
+    { code: 'ta', name: 'Tamil', native: 'தமிழ்', glyph: 'அ', range: [0x0B80, 0x0BFF], font: 'Noto Sans Tamil' },
+    { code: 'kn', name: 'Kannada', native: 'ಕನ್ನಡ', glyph: 'ಅ', range: [0x0C80, 0x0CFF], font: 'Noto Sans Kannada' },
+    { code: 'ml', name: 'Malayalam', native: 'മലയാളം', glyph: 'അ', range: [0x0D00, 0x0D7F], font: 'Noto Sans Malayalam' },
+    { code: 'bn', name: 'Bengali', native: 'বাংলা', glyph: 'অ', range: [0x0980, 0x09FF], extra: '। ॥', font: 'Noto Sans Bengali' },
+    { code: 'mr', name: 'Marathi', native: 'मराठी', glyph: 'अ', range: [0x0900, 0x097F], font: 'Noto Sans Devanagari' },
+    { code: 'gu', name: 'Gujarati', native: 'ગુજરાતી', glyph: 'અ', range: [0x0A80, 0x0AFF], extra: '। ॥', font: 'Noto Sans Gujarati' },
+    { code: 'pa', name: 'Punjabi', native: 'ਪੰਜਾਬੀ', glyph: 'ਅ', range: [0x0A00, 0x0A7F], extra: '। ॥', font: 'Noto Sans Gurmukhi' },
+    { code: 'ur', name: 'Urdu', native: 'اردو', glyph: 'ا', rtl: true, font: 'Noto Naskh Arabic',
+      chars: 'ا آ ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن ں و ہ ھ ء ی ے ئ ؤ ۃ ◌َ ◌ِ ◌ُ ◌ّ ◌ً ◌ْ ۰ ۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹ ، ؛ ؟ ۔ ٪' },
+  ];
+
+  const isMark = (ch) => /\p{M}/u.test(ch);
+  const loadedFonts = new Set();
+
+  function loadFont(family) {
+    if (!family || loadedFonts.has(family)) return;
+    loadedFonts.add(family);
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, '+')}:wght@400;700&display=swap`;
+    document.head.appendChild(link);
+  }
+
+  function langCharGroups(lang) {
+    const groups = { Letters: [], 'Vowel signs & marks': [], Digits: [], Punctuation: [] };
+    const add = (ch) => {
+      const bare = ch.replace('◌', '');
+      if (isMark(bare)) groups['Vowel signs & marks'].push(bare);
+      else if (/\p{N}/u.test(bare)) groups.Digits.push(bare);
+      else if (/\p{L}/u.test(bare)) groups.Letters.push(bare);
+      else groups.Punctuation.push(bare);
+    };
+    if (lang.range) {
+      for (let cp = lang.range[0]; cp <= lang.range[1]; cp++) {
+        const ch = String.fromCodePoint(cp);
+        if (/[\p{L}\p{M}\p{N}\p{P}]/u.test(ch)) add(ch);
+      }
+    }
+    if (lang.chars) lang.chars.split(' ').forEach(add);
+    if (lang.extra) lang.extra.split(' ').forEach(add);
+    return groups;
+  }
+
+  function renderLangGrid(lang) {
+    const groups = langCharGroups(lang);
+    const html = [];
+    for (const [label, chars] of Object.entries(groups)) {
+      if (!chars.length) continue;
+      html.push(`<span class="char-grid__label">${label}</span>`);
+      // Combining marks are shown on a dotted circle so they are visible.
+      chars.forEach((ch) => html.push(charButton(ch, ch, isMark(ch) ? '◌' + ch : ch)));
+    }
+    const grid = $('lang-grid');
+    grid.innerHTML = html.join('');
+    grid.lang = lang.code;
+    grid.dir = lang.rtl ? 'rtl' : 'ltr';
+  }
+
+  function setLanguage(code, { persist = true } = {}) {
+    const lang = LANGUAGES.find((l) => l.code === code) || LANGUAGES[0];
+    loadFont(lang.font);
+    document.documentElement.style.setProperty('--script-font', lang.font ? `"${lang.font}"` : '"Noto Sans"');
+    ed.lang = lang.code;
+    bubbleText.lang = lang.code;
+    langSelect.value = lang.code;
+    $('lang-glyph').textContent = lang.glyph;
+    $('lang-btn-label').textContent = lang.code === 'en' ? 'Language' : lang.name;
+    $('lang-note').textContent = lang.code === 'en'
+      ? 'Type with your device keyboard in any language, or tap characters above to insert them.'
+      : `Type ${lang.name} with your device keyboard (e.g. Gboard, Windows or macOS ${lang.name} input), or tap characters above. Any Unicode text can be pasted too.`;
+    renderLangGrid(lang);
+    if (persist) store.set(STORE.lang, lang.code);
+    relayout();
+  }
+
+  langSelect.innerHTML = LANGUAGES.map((l) => `<option value="${l.code}">${l.name}${l.native !== l.name ? ' — ' + l.native : ''}</option>`).join('');
+  langSelect.addEventListener('change', () => setLanguage(langSelect.value));
+
+  $('lang-grid').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-insert]');
+    if (btn) insertAtCursor(btn.dataset.insert);
+  });
+
+  /* ======================================================================
+   * Mobile: Editor / Preview view switcher
+   * ==================================================================== */
+  const viewTabs = document.querySelectorAll('.segmented [data-view]');
+
+  function setView(view) {
+    if (workspace.dataset.view === view) return;
+    const from = workspace.dataset.view;
+    workspace.dataset.view = view;
+    viewTabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.view === view)));
+    relayout();
+    // Keep the reader's place when switching views.
+    if (isMobileView() && syncToggle.checked) {
+      requestAnimationFrame(() => {
+        if (from === 'edit') {
+          const f = (() => { measureEditor(); return lineTops.length ? editorYToLine(ed.scrollTop + lineTops[0]) : 0; })();
+          measurePreview();
+          if (blocks.length) setScroll('preview', wallpaper, lineToPreviewY(f) - blocks[0].top);
+        } else {
+          measurePreview();
+          measureEditor();
+          if (blocks.length && lineTops.length) setScroll('editor', ed, lineToEditorY(previewYToLine(wallpaper.scrollTop + blocks[0].top)) - lineTops[0]);
+        }
+      });
+    }
+  }
+
+  viewTabs.forEach((t) => t.addEventListener('click', () => setView(t.dataset.view)));
+
+  /* ======================================================================
+   * Init
+   * ==================================================================== */
+  const draft = store.get(STORE.draft, '');
+  if (draft) {
+    ed.value = draft;
+    saveStatus.textContent = 'Draft restored from this browser';
+  }
+  setLanguage(store.get(STORE.lang, 'en'), { persist: false });
+  recordHistory(null);
+  renderPreview();
+  updateCounts();
+  updateButtons();
+  updateUndoButtons();
+})();
+</script>
 </body>
 </html>
