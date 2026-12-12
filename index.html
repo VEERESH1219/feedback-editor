@@ -5,10 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Bold for WhatsApp</title>
 <meta name="description" content="Paste ChatGPT feedback or type your message, format it with bold, italic, strikethrough and monospace, preview it like a WhatsApp chat, and copy it ready to send.">
-<meta name="theme-color" content="#0e2420">
-<meta property="og:title" content="Bold for WhatsApp">
-<meta property="og:description" content="Format messages with bold, italic, strikethrough and monospace, preview them like a WhatsApp chat, and copy them ready to send.">
+<meta name="theme-color" content="#0e2420" id="meta-theme-color">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://bold.12022004.xyz/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Bold for WhatsApp">
+<meta property="og:url" content="https://bold.12022004.xyz/">
+<meta property="og:title" content="Bold for WhatsApp – Format, Preview &amp; Copy">
+<meta property="og:description" content="Format your messages with bold, italic, strikethrough, symbols and more. Preview and copy WhatsApp-ready text instantly.">
+<meta property="og:image" content="https://bold.12022004.xyz/og-image.jpg">
+<meta property="og:image:secure_url" content="https://bold.12022004.xyz/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Bold for WhatsApp: a text editor with a formatting toolbar beside a live WhatsApp chat preview.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bold for WhatsApp – Format, Preview &amp; Copy">
+<meta name="twitter:description" content="Format your messages with bold, italic, strikethrough, symbols and more. Preview and copy WhatsApp-ready text instantly.">
+<meta name="twitter:image" content="https://bold.12022004.xyz/og-image.jpg">
+<meta name="twitter:image:alt" content="Bold for WhatsApp: a text editor with a formatting toolbar beside a live WhatsApp chat preview.">
+<script>
+  // Apply the saved (or system) theme before first paint to avoid a flash.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('bfw:theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2300a884'/><g stroke='white' stroke-width='3' stroke-linecap='round'><line x1='16' y1='7' x2='16' y2='25'/><line x1='23.8' y1='11.5' x2='8.2' y2='20.5'/><line x1='8.2' y1='11.5' x2='23.8' y2='20.5'/></g></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,6 +60,23 @@
   --topbar-text-soft: #a9beb7;
   --topbar-mark-accent: #bfe9de;
   --chat-head: #f0f2f5;
+  --wall-dot: rgba(14, 36, 32, 0.05);
+  --bubble-meta: rgba(17, 27, 33, 0.55);
+  --bubble-shadow: rgba(11, 20, 26, 0.13);
+  --code-bg: rgba(11, 20, 26, 0.07);
+  --quote-bar: rgba(11, 20, 26, 0.25);
+  --quote-text: rgba(17, 27, 33, 0.78);
+  --link: #027eb5;
+  --tick: #53bdeb;
+  --empty-bg: rgba(255, 255, 255, 0.6);
+  --empty-border: #c9bfae;
+  --danger-border: #f2c4be;
+  --danger-hover: #a93226;
+  --toast-bg: #0e2420;
+  --toast-text: #ffffff;
+  --shadow: rgba(14, 36, 32, 0.12);
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%234b5b55' stroke-width='1.6'/%3E%3C/svg%3E");
+  color-scheme: light;
   --radius-sm: 6px;
   --radius-md: 12px;
   --topbar-h: 56px;
@@ -45,6 +86,45 @@
   --font-body: "Inter", var(--script-font), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Nirmala UI", "Noto Sans", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
 }
+
+[data-theme="dark"] {
+  --ink: #e9edef;
+  --ink-soft: #b4c0c6;
+  --ink-faint: #8696a0;
+  --paper: #0b141a;
+  --surface: #111b21;
+  --surface-2: #17232a;
+  --line: #2f3e47;
+  --line-soft: #222e35;
+  --wallpaper: #0b141a;
+  --bubble: #005c4b;
+  --bubble-text: #e9edef;
+  --accent: #00a884;
+  --accent-strong: #21c79d;
+  --accent-tint: rgba(0, 168, 132, 0.16);
+  --danger: #f2707e;
+  --danger-tint: rgba(242, 112, 126, 0.12);
+  --topbar-bg: #1b262d;
+  --chat-head: #1f2c33;
+  --wall-dot: rgba(233, 237, 239, 0.05);
+  --bubble-meta: rgba(233, 237, 239, 0.6);
+  --bubble-shadow: rgba(0, 0, 0, 0.35);
+  --code-bg: rgba(233, 237, 239, 0.1);
+  --quote-bar: rgba(233, 237, 239, 0.35);
+  --quote-text: rgba(233, 237, 239, 0.8);
+  --link: #53bdeb;
+  --empty-bg: rgba(17, 27, 33, 0.7);
+  --empty-border: #3b4a54;
+  --danger-border: rgba(242, 112, 126, 0.4);
+  --danger-hover: #d9534f;
+  --toast-bg: #e9edef;
+  --toast-text: #0b141a;
+  --shadow: rgba(0, 0, 0, 0.45);
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23b4c0c6' stroke-width='1.6'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+[data-theme="dark"] .primary-btn:hover:not(:disabled) { background: #019474; }
+[data-theme="dark"] .tab[aria-selected="true"] { color: #fff; }
 
 * { box-sizing: border-box; }
 
@@ -407,7 +487,7 @@ button, select, input, textarea { font: inherit; color: inherit; }
   appearance: none;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%234b5b55' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 0.6rem center / 0.65rem;
+  background: var(--surface) var(--select-arrow) no-repeat right 0.6rem center / 0.65rem;
   padding: 0.35rem 1.9rem 0.35rem 0.6rem;
   font-size: 0.85rem;
   cursor: pointer;
@@ -502,7 +582,7 @@ kbd {
 .link-btn:disabled { opacity: 0.4; cursor: default; }
 
 .link-btn--danger { color: var(--danger); }
-.link-btn--danger:hover:not(:disabled) { color: var(--danger); background: var(--danger-tint); border-color: #f2c4be; }
+.link-btn--danger:hover:not(:disabled) { color: var(--danger); background: var(--danger-tint); border-color: var(--danger-border); }
 
 .confirm {
   display: flex;
@@ -524,7 +604,7 @@ kbd {
   font-size: 0.82rem;
   cursor: pointer;
 }
-.danger-btn:hover { background: #a93226; }
+.danger-btn:hover { background: var(--danger-hover); }
 
 .primary-btn {
   appearance: none;
@@ -620,7 +700,7 @@ kbd {
   overflow-y: auto;
   padding: 1rem 1.1rem;
   background-color: var(--wallpaper);
-  background-image: radial-gradient(rgba(14, 36, 32, 0.05) 1px, transparent 1px);
+  background-image: radial-gradient(var(--wall-dot) 1px, transparent 1px);
   background-size: 18px 18px;
   display: flex;
   flex-direction: column;
@@ -636,7 +716,7 @@ kbd {
   position: relative;
   font-size: 0.95rem;
   line-height: 1.5;
-  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+  box-shadow: 0 1px 0.5px var(--bubble-shadow);
 }
 
 .bubble::before {
@@ -650,8 +730,8 @@ kbd {
 }
 
 .bubble--empty {
-  background: rgba(255, 255, 255, 0.6);
-  border: 1.5px dashed #c9bfae;
+  background: var(--empty-bg);
+  border: 1.5px dashed var(--empty-border);
   color: var(--ink-faint);
   font-style: italic;
   padding: 0.75rem 0.9rem;
@@ -676,11 +756,11 @@ kbd {
 .ln .code {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  background: rgba(11, 20, 26, 0.07);
+  background: var(--code-bg);
   border-radius: 4px;
   padding: 0.05em 0.3em;
 }
-.ln .link { color: #027eb5; text-decoration: underline; text-underline-offset: 2px; }
+.ln .link { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
 
 .ln--li {
   display: flex;
@@ -691,9 +771,9 @@ kbd {
 .ln--li .li-body { min-width: 0; }
 
 .ln--quote {
-  border-left: 3px solid rgba(11, 20, 26, 0.25);
+  border-left: 3px solid var(--quote-bar);
   padding-left: 0.6rem;
-  color: rgba(17, 27, 33, 0.78);
+  color: var(--quote-text);
 }
 
 .bubble__meta {
@@ -703,10 +783,10 @@ kbd {
   gap: 0.2rem;
   margin-top: 0.15rem;
   font-size: 0.68rem;
-  color: rgba(17, 27, 33, 0.55);
+  color: var(--bubble-meta);
   line-height: 1;
 }
-.bubble__meta svg { width: 1rem; height: 0.7rem; fill: none; stroke: #53bdeb; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.bubble__meta svg { width: 1rem; height: 0.7rem; fill: none; stroke: var(--tick); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 .preview-foot {
   display: flex;
@@ -726,6 +806,89 @@ kbd {
 }
 .copy-status.is-ok { color: var(--accent-strong); font-weight: 600; }
 .copy-status.is-error { color: var(--danger); font-weight: 600; }
+
+/* ---------- Theme toggle ---------- */
+.theme-btn {
+  margin-left: auto;
+  flex-shrink: 0;
+  appearance: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--topbar-text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.theme-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.35); }
+.theme-btn svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme-btn .icon-sun { display: none; }
+[data-theme="dark"] .theme-btn .icon-sun { display: block; }
+[data-theme="dark"] .theme-btn .icon-moon { display: none; }
+
+/* ---------- Share ---------- */
+.foot-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+
+.secondary-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.5rem 0.85rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.secondary-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-tint); }
+.secondary-btn[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-tint); }
+.secondary-btn svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.menu {
+  position: fixed;
+  z-index: 35;
+  min-width: 15.5rem;
+  max-width: calc(100vw - 1.5rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 30px var(--shadow);
+  padding: 0.35rem;
+}
+
+.menu__item {
+  appearance: none;
+  width: 100%;
+  border: none;
+  background: none;
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+}
+.menu__item:hover, .menu__item:focus-visible { background: var(--accent-tint); outline: none; }
+.menu__item svg { width: 1.15rem; height: 1.15rem; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.menu__item .wa-icon { color: #25d366; }
+.menu__text { display: flex; flex-direction: column; min-width: 0; }
+.menu__label { font-size: 0.88rem; font-weight: 600; }
+.menu__hint { font-size: 0.74rem; color: var(--ink-faint); }
+.menu__sep { height: 1px; background: var(--line-soft); margin: 0.3rem 0.4rem; }
+
+.viewbar__actions { display: flex; align-items: center; gap: 0.5rem; }
+.icon-only { padding: 0; width: 2.35rem; height: 2.35rem; justify-content: center; }
 
 /* Hidden element used to measure line positions inside the editor */
 .mirror {
@@ -747,10 +910,11 @@ kbd {
   left: 50%;
   bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
   transform: translate(-50%, 10px);
-  background: #0e2420;
-  color: #ffffff;
+  background: var(--toast-bg);
+  color: var(--toast-text);
   padding: 0.6rem 1.1rem;
   border-radius: 999px;
+  box-shadow: 0 4px 14px var(--shadow);
   font-size: 0.85rem;
   opacity: 0;
   pointer-events: none;
@@ -760,12 +924,17 @@ kbd {
   text-align: center;
 }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
-.toast.is-error { background: var(--danger); }
+.toast.is-error { background: var(--danger); color: #fff; }
 
 /* ---------- Tablet ---------- */
-@media (max-width: 1080px) {
+@media (max-width: 1360px) {
   .tb-btn__label { display: none; }
+}
+
+@media (max-width: 1080px) {
   .topbar__tagline { display: none; }
+  .foot-actions .share-btn .share-btn__label { display: none; }
+  .foot-actions .share-btn { padding: 0; width: 2.4rem; height: 2.3rem; justify-content: center; }
   /* Keep the footer on one line: show the hint only for copy results */
   .copy-status:not(.is-ok):not(.is-error) { visibility: hidden; }
 }
@@ -835,6 +1004,7 @@ kbd {
   }
   .pane--preview .pane__head { display: none; }
   .preview-foot { display: none; }
+  .theme-btn { width: 2rem; height: 2rem; }
   .chat-head { padding: 0.45rem 0.75rem; }
 
   .toolbar { gap: 0.3rem 0.5rem; padding: 0.4rem; }
@@ -851,7 +1021,8 @@ kbd {
   .statusbar__save { display: none; }
   .tb-btn { min-width: 2.25rem; height: 2.4rem; padding: 0 0.3rem; }
   .toolbar { gap: 0.3rem 0.4rem; }
-  .segmented button { padding: 0.4rem 0.85rem; }
+  .segmented button { padding: 0.4rem 0.8rem; }
+  .viewbar .copy-btn { padding: 0.55rem 0.8rem; }
   .viewbar { padding: 0 0.75rem; }
 }
 
@@ -873,6 +1044,10 @@ kbd {
     <div class="topbar__inner">
       <p class="topbar__mark">Bold <em>for WhatsApp</em></p>
       <p class="topbar__tagline">Paste or type, format, preview, and copy a WhatsApp-ready message.</p>
+      <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch to dark theme" title="Switch to dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
     </div>
   </header>
 
@@ -881,10 +1056,15 @@ kbd {
       <button type="button" role="tab" id="view-edit-tab" data-view="edit" aria-selected="true" aria-controls="editor-pane">Edit</button>
       <button type="button" role="tab" id="view-preview-tab" data-view="preview" aria-selected="false" aria-controls="preview-pane">Preview</button>
     </div>
-    <button type="button" class="primary-btn copy-btn" data-copy>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
-      <span class="copy-btn__label">Copy</span>
-    </button>
+    <div class="viewbar__actions">
+      <button type="button" class="secondary-btn icon-only share-btn" data-share aria-haspopup="menu" aria-expanded="false" aria-label="Share" title="Share">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+      </button>
+      <button type="button" class="primary-btn copy-btn" data-copy>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+        <span class="copy-btn__label">Copy</span>
+      </button>
+    </div>
   </div>
 
   <main class="workspace" id="workspace" data-view="edit">
@@ -1029,15 +1209,37 @@ kbd {
 
         <div class="preview-foot">
           <span class="copy-status" id="copy-status" role="status" aria-live="polite">Copies with WhatsApp formatting</span>
-          <button type="button" class="primary-btn copy-btn" data-copy>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
-            <span class="copy-btn__label">Copy for WhatsApp</span>
-          </button>
+          <div class="foot-actions">
+            <button type="button" class="secondary-btn share-btn" data-share aria-haspopup="menu" aria-expanded="false" title="Share">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+              <span class="share-btn__label">Share</span>
+            </button>
+            <button type="button" class="primary-btn copy-btn" data-copy>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+              <span class="copy-btn__label">Copy for WhatsApp</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
   </main>
+
+  <div class="menu" id="share-menu" role="menu" aria-label="Share options" hidden>
+    <button type="button" class="menu__item" role="menuitem" data-share-action="whatsapp">
+      <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-3.8A9 9 0 1 1 7.8 20.1L3 21z"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>
+      <span class="menu__text"><span class="menu__label">Send on WhatsApp</span><span class="menu__hint">Open WhatsApp with this message</span></span>
+    </button>
+    <button type="button" class="menu__item" role="menuitem" data-share-action="native" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4M12 2v13"/></svg>
+      <span class="menu__text"><span class="menu__label">Share message…</span><span class="menu__hint">Use your device&#39;s share sheet</span></span>
+    </button>
+    <div class="menu__sep" role="separator"></div>
+    <button type="button" class="menu__item" role="menuitem" data-share-action="site">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+      <span class="menu__text"><span class="menu__label">Share this tool</span><span class="menu__hint" id="share-site-hint">Copy a link to Bold for WhatsApp</span></span>
+    </button>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1075,6 +1277,7 @@ kbd {
     lang: 'bfw:lang',
     sync: 'bfw:sync',
     recent: 'bfw:recent-symbols',
+    theme: 'bfw:theme',
   };
 
   const store = {
@@ -1633,26 +1836,7 @@ The project provides a useful starting point, and the structure is _clean_. A fe
     const text = toWhatsApp(ed.value);
     if (!text.trim()) { showToast('Nothing to copy yet — type or paste a message first.', true); return; }
 
-    let ok = false;
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        ok = true;
-      }
-    } catch (_) { ok = false; }
-
-    if (!ok) {
-      // Fallback for file:// pages and older browsers.
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
-      ta.remove();
-    }
+    const ok = await copyText(text);
 
     clearTimeout(copyResetTimer);
     if (ok) {
@@ -1684,6 +1868,154 @@ The project provides a useful starting point, and the structure is _clean_. A fe
   }
 
   copyBtns.forEach((b) => b.addEventListener('click', copyForWhatsApp));
+
+  /* ======================================================================
+   * Share
+   * ==================================================================== */
+  const SITE_URL = 'https://bold.12022004.xyz/';
+  const shareMenu = $('share-menu');
+  const shareBtns = document.querySelectorAll('[data-share]');
+  const canNativeShare = typeof navigator.share === 'function';
+  let shareAnchor = null;
+
+  shareMenu.querySelector('[data-share-action="native"]').hidden = !canNativeShare;
+  if (canNativeShare) $('share-site-hint').textContent = 'Send a link to Bold for WhatsApp';
+
+  function openShareMenu(btn) {
+    shareAnchor = btn;
+    shareMenu.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    positionShareMenu();
+    shareMenu.querySelector('.menu__item:not([hidden])').focus();
+  }
+
+  function closeShareMenu(refocus = false) {
+    if (shareMenu.hidden) return;
+    shareMenu.hidden = true;
+    shareBtns.forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    if (refocus && shareAnchor) shareAnchor.focus();
+    shareAnchor = null;
+  }
+
+  // Open below the button when there is room (mobile top bar), above otherwise
+  // (desktop footer); keep it inside the viewport horizontally.
+  function positionShareMenu() {
+    if (!shareAnchor) return;
+    const r = shareAnchor.getBoundingClientRect();
+    const m = shareMenu.getBoundingClientRect();
+    const gap = 8;
+    const below = window.innerHeight - r.bottom;
+    const top = below >= m.height + gap || below > r.top ? r.bottom + gap : r.top - m.height - gap;
+    const left = Math.min(Math.max(12, r.right - m.width), window.innerWidth - m.width - 12);
+    shareMenu.style.top = `${Math.max(8, top)}px`;
+    shareMenu.style.left = `${left}px`;
+  }
+
+  shareBtns.forEach((btn) => btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!shareMenu.hidden && shareAnchor === btn) closeShareMenu();
+    else { closeShareMenu(); openShareMenu(btn); }
+  }));
+
+  document.addEventListener('click', (e) => {
+    if (!shareMenu.hidden && !shareMenu.contains(e.target)) closeShareMenu();
+  });
+  window.addEventListener('resize', positionShareMenu);
+  window.addEventListener('scroll', positionShareMenu, true);
+
+  shareMenu.addEventListener('keydown', (e) => {
+    const items = Array.from(shareMenu.querySelectorAll('.menu__item:not([hidden])'));
+    const i = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeShareMenu(true); }
+    else if (e.key === 'Tab') closeShareMenu();
+  });
+
+  // Clipboard API first, then a selection-based fallback for file:// pages
+  // and older browsers.
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+    } catch (_) { /* fall through */ }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
+  async function runShare(action) {
+    closeShareMenu();
+    const message = toWhatsApp(ed.value);
+
+    if (action === 'site') {
+      if (canNativeShare) {
+        try {
+          await navigator.share({ title: 'Bold for WhatsApp', text: 'Format, preview and copy WhatsApp messages with bold, italic and more.', url: SITE_URL });
+        } catch (err) { if (err && err.name !== 'AbortError') showToast('Could not open the share sheet.', true); }
+        return;
+      }
+      const ok = await copyText(SITE_URL);
+      showToast(ok ? 'Link copied. Share it with anyone!' : 'Could not copy the link.', !ok);
+      return;
+    }
+
+    if (!message.trim()) { showToast('Write or paste a message first, then share it.', true); return; }
+
+    if (action === 'whatsapp') {
+      const url = 'https://wa.me/?text=' + encodeURIComponent(message);
+      if (url.length > 8000) showToast('Long message: if WhatsApp cuts it off, use Copy instead.');
+      const win = window.open(url, '_blank', 'noopener');
+      if (!win) window.location.href = url;
+      return;
+    }
+
+    if (action === 'native') {
+      try { await navigator.share({ text: message }); }
+      catch (err) { if (err && err.name !== 'AbortError') showToast('Could not open the share sheet. Use Copy instead.', true); }
+    }
+  }
+
+  shareMenu.addEventListener('click', (e) => {
+    const item = e.target.closest('[data-share-action]');
+    if (item) runShare(item.dataset.shareAction);
+  });
+
+  /* ======================================================================
+   * Theme (light / dark)
+   * ==================================================================== */
+  const themeBtn = $('theme-btn');
+  const metaThemeColor = $('meta-theme-color');
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const next = theme === 'dark' ? 'light' : 'dark';
+    themeBtn.setAttribute('aria-label', `Switch to ${next} theme`);
+    themeBtn.title = `Switch to ${next} theme`;
+    metaThemeColor.setAttribute('content', theme === 'dark' ? '#1b262d' : '#0e2420');
+  }
+
+  themeBtn.addEventListener('click', () => {
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    store.set(STORE.theme, theme);
+    applyTheme(theme);
+  });
+
+  // Follow the system setting until the user picks a theme explicitly.
+  systemDark.addEventListener?.('change', (e) => {
+    const saved = store.get(STORE.theme, '');
+    if (saved !== 'light' && saved !== 'dark') applyTheme(e.matches ? 'dark' : 'light');
+  });
+
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
 
   /* ======================================================================
    * Toast
@@ -1819,6 +2151,7 @@ The project provides a useful starting point, and the structure is _clean_. A fe
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (!shareMenu.hidden) { closeShareMenu(true); return; }
       if (!clearConfirm.hidden) { cancelClear(); return; }
       if (openPanel) { closePanels(); ed.focus(); }
       return;
