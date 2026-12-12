@@ -30,6 +30,10 @@ No frameworks, no build step, no backend, no database, no login.
   browser (`localStorage`).
 - **Copy for WhatsApp** with clear success / error feedback and a fallback for
   browsers without the Clipboard API.
+- **Share** — send the message straight to WhatsApp (`wa.me`), use the
+  device's native share sheet where available, or share a link to the tool.
+- **Light & dark themes** — follows your system setting by default; the
+  toggle in the top bar remembers your choice.
 - **Responsive** — side by side on desktop and tablet; on phones (and
   landscape phones) an Edit / Preview switch with an always-visible Copy
   button.
@@ -84,7 +88,9 @@ Fonts; offline, the page falls back to system fonts.
 
 ```
 feedback-editor/
-├── index.html   # The whole app: markup, styles and script
-├── CNAME        # Custom domain for GitHub Pages
+├── index.html     # The whole app: markup, styles and script
+├── og-image.jpg   # Optimized social preview image (used by the meta tags)
+├── og-image.png   # Full-size original of the preview image
+├── CNAME          # Custom domain for GitHub Pages
 └── README.md
 ```
